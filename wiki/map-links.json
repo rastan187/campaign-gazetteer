@@ -1,0 +1,338 @@
+{
+  "records": [
+    {
+      "title": "Odo Falk",
+      "href": "/wiki/people/odo-falk",
+      "summary": "",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": [
+        {
+          "title": "Scout and clear the runoff channel",
+          "href": "/wiki/party-knowledge/runoff-channel",
+          "status": "active",
+          "statusLabel": "Active",
+          "resolution": "",
+          "summary": "Odo Falk wants help scouting and clearing the runoff channel outside Base Camp."
+        }
+      ]
+    },
+    {
+      "title": "Chasm Base Camp",
+      "href": "/wiki/settlements/chasm-base-camp",
+      "summary": "Base Camp contacts include Odo Falk of the Black Reed Detachment, scholar Ixa, Xochiya, Tletl, Teyacapan, Old Beak, and kennel master Delfido. Delfido has dogs for sale.",
+      "map": "region-i",
+      "location": "known",
+      "hexes": [
+        "2217"
+      ],
+      "requests": [
+        {
+          "title": "Elmar at Kiln Hollow",
+          "href": "/wiki/party-knowledge/elmar-at-kiln-hollow",
+          "status": "active",
+          "statusLabel": "Active",
+          "resolution": "",
+          "summary": "Xochiya wants news of her son Elmar, believed to be with the quarrymen experimenting with corkscrew resin in Kiln Hollow."
+        },
+        {
+          "title": "Locate Tenochatl",
+          "href": "/wiki/party-knowledge/find-tenochatl",
+          "status": "resolved",
+          "statusLabel": "Resolved",
+          "resolution": "Tenochatl has been found and brought to camp.",
+          "summary": "Tenochatl has been found and brought to camp."
+        },
+        {
+          "title": "Scout and clear the runoff channel",
+          "href": "/wiki/party-knowledge/runoff-channel",
+          "status": "active",
+          "statusLabel": "Active",
+          "resolution": "",
+          "summary": "Odo Falk wants help scouting and clearing the runoff channel outside Base Camp."
+        }
+      ]
+    },
+    {
+      "title": "Scout and clear the runoff channel",
+      "href": "/wiki/party-knowledge/runoff-channel",
+      "summary": "Odo Falk wants help scouting and clearing the runoff channel outside Base Camp.",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "requests": []
+    },
+    {
+      "title": "Editing this reference",
+      "href": "/wiki/how-to-edit",
+      "summary": "",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": []
+    },
+    {
+      "title": "Campaign Reference",
+      "href": "/wiki/",
+      "summary": "",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": []
+    },
+    {
+      "title": "The Blue Mule and its pay chest",
+      "href": "/wiki/party-knowledge/blue-mule-pay-chest",
+      "summary": "The Blue Mule vanished after the earthquake carrying a mercenary pay chest. Swajmi reports barge wreckage near the Cut.",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "requests": []
+    },
+    {
+      "title": "A dog man on the old trails",
+      "href": "/wiki/party-knowledge/dog-man-on-the-old-trails",
+      "summary": "Tletl says he met a friendly dog man and followed him along the old trails past Three Cairns.",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "requests": []
+    },
+    {
+      "title": "Elmar at Kiln Hollow",
+      "href": "/wiki/party-knowledge/elmar-at-kiln-hollow",
+      "summary": "Xochiya wants news of her son Elmar, believed to be with the quarrymen experimenting with corkscrew resin in Kiln Hollow.",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "requests": []
+    },
+    {
+      "title": "Locate Tenochatl",
+      "href": "/wiki/party-knowledge/find-tenochatl",
+      "summary": "Tenochatl has been found and brought to camp.",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "status": "resolved",
+      "statusLabel": "Resolved",
+      "resolution": "Tenochatl has been found and brought to camp.",
+      "requests": []
+    },
+    {
+      "title": "A headless figure at Nine-Mule Dump",
+      "href": "/wiki/party-knowledge/headless-obsidian-figure",
+      "summary": "Drell saw a headless obsidian figure at Nine-Mule Dump. It appeared to have turned while he was away.",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "requests": []
+    },
+    {
+      "title": "Party Knowledge",
+      "href": "/wiki/party-knowledge/index",
+      "summary": "",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": []
+    },
+    {
+      "title": "A lion man in the southern badlands",
+      "href": "/wiki/party-knowledge/lion-man-in-the-badlands",
+      "summary": "A scavenger says a mighty lion man saved him from malformed beasts in the southern badlands ravines.",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "requests": []
+    },
+    {
+      "title": "A prison beneath the river hills",
+      "href": "/wiki/party-knowledge/prison-beneath-the-hills",
+      "summary": "Chucha recalls a prison for sorcerers beneath the river hills and remembers its broad location.",
+      "map": "region-i",
+      "location": "approximate",
+      "hexes": [
+        "1418",
+        "1518",
+        "1519"
+      ],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "requests": []
+    },
+    {
+      "title": "Chucha",
+      "href": "/wiki/people/chucha",
+      "summary": "",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": []
+    },
+    {
+      "title": "Delfido",
+      "href": "/wiki/people/delfido",
+      "summary": "",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": []
+    },
+    {
+      "title": "Drell",
+      "href": "/wiki/people/drell",
+      "summary": "",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": []
+    },
+    {
+      "title": "Elmar",
+      "href": "/wiki/people/elmar",
+      "summary": "",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": [
+        {
+          "title": "Elmar at Kiln Hollow",
+          "href": "/wiki/party-knowledge/elmar-at-kiln-hollow",
+          "status": "active",
+          "statusLabel": "Active",
+          "resolution": "",
+          "summary": "Xochiya wants news of her son Elmar, believed to be with the quarrymen experimenting with corkscrew resin in Kiln Hollow."
+        }
+      ]
+    },
+    {
+      "title": "Ixa",
+      "href": "/wiki/people/ixa",
+      "summary": "",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": [
+        {
+          "title": "Locate Tenochatl",
+          "href": "/wiki/party-knowledge/find-tenochatl",
+          "status": "resolved",
+          "statusLabel": "Resolved",
+          "resolution": "Tenochatl has been found and brought to camp.",
+          "summary": "Tenochatl has been found and brought to camp."
+        }
+      ]
+    },
+    {
+      "title": "Old Beak",
+      "href": "/wiki/people/old-beak",
+      "summary": "",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": [
+        {
+          "title": "Locate Tenochatl",
+          "href": "/wiki/party-knowledge/find-tenochatl",
+          "status": "resolved",
+          "statusLabel": "Resolved",
+          "resolution": "Tenochatl has been found and brought to camp.",
+          "summary": "Tenochatl has been found and brought to camp."
+        }
+      ]
+    },
+    {
+      "title": "Swajmi",
+      "href": "/wiki/people/swajmi",
+      "summary": "",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": []
+    },
+    {
+      "title": "Tenochatl",
+      "href": "/wiki/people/tenochatl",
+      "summary": "",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": [
+        {
+          "title": "Locate Tenochatl",
+          "href": "/wiki/party-knowledge/find-tenochatl",
+          "status": "resolved",
+          "statusLabel": "Resolved",
+          "resolution": "Tenochatl has been found and brought to camp.",
+          "summary": "Tenochatl has been found and brought to camp."
+        }
+      ]
+    },
+    {
+      "title": "Teyacapan",
+      "href": "/wiki/people/teyacapan",
+      "summary": "",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": []
+    },
+    {
+      "title": "Tletl",
+      "href": "/wiki/people/tletl",
+      "summary": "",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": []
+    },
+    {
+      "title": "Xochiya",
+      "href": "/wiki/people/xochiya",
+      "summary": "",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": [
+        {
+          "title": "Elmar at Kiln Hollow",
+          "href": "/wiki/party-knowledge/elmar-at-kiln-hollow",
+          "status": "active",
+          "statusLabel": "Active",
+          "resolution": "",
+          "summary": "Xochiya wants news of her son Elmar, believed to be with the quarrymen experimenting with corkscrew resin in Kiln Hollow."
+        }
+      ]
+    },
+    {
+      "title": "Settlements",
+      "href": "/wiki/settlements/index",
+      "summary": "",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": []
+    }
+  ]
+}

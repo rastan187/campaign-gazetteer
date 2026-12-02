@@ -1,0 +1,8 @@
+{
+  "title": "Campaign Reference",
+  "baseUrl": "rastan187.github.io/campaign-gazetteer/wiki",
+  "sitePrefix": "/campaign-gazetteer",
+  "port": 4175,
+  "engineCommit": "97a2d05f80c4c50534959b1d0d41cc4b3895625e",
+  "engineSha256": "3c32194ae4fe58baa1494d7e4ac25c644fda2f4353307cb29c03795e2fe07ff2"
+}

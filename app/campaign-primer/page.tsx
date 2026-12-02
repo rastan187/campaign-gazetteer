@@ -38,7 +38,7 @@ export default function CampaignPrimerPage() {
             p: ({ node, children }) => { const child = node?.children.length === 1 ? node.children[0] : null; return child?.type === "element" && child.tagName === "img" ? <>{children}</> : <p>{children}</p>; },
             img: ({ src, alt }) => { const path = typeof src === "string" ? src : ""; return <figure className={imageClasses[path] ?? styles.image}><a href={`${assetBase}${path}`} target="_blank" rel="noreferrer" aria-label={`Enlarge image: ${alt ?? "Campaign illustration"}`}><img src={`${assetBase}${path}`} alt={alt ?? ""} loading="lazy" /></a><figcaption>Open image at full size ↗</figcaption></figure>; },
           }}>{markdown}</ReactMarkdown>
-          <nav className={shared.related} aria-label="Related pages"><strong>Related pages</strong><Link href="/house-rules/#character-creation-and-advancement">Character creation</Link><Link href="/map/">Region I Map</Link><Link href="/">Campaign Gazetteer</Link><Link href="/#xiiom">Xiiom</Link></nav>
+          <nav className={shared.related} aria-label="Related pages"><strong>Related pages</strong><Link href="/house-rules/#character-creation-and-advancement">Character creation</Link><a href={`${assetBase}/map/`}>Region I Map</a><Link href="/">Campaign Gazetteer</Link><Link href="/#xiiom">Xiiom</Link></nav>
         </article>
       </div>
     </main><SiteFooter /></>;

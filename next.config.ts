@@ -19,4 +19,9 @@ const nextConfig: NextConfig = isGitHubPages
     }
   : {};
 
+nextConfig.env = { NEXT_PUBLIC_SITE_PREFIX: basePath };
+// A release checkout may sit beneath another checkout. Keep dependency tracing
+// inside the exact candidate being built rather than inferring its parent.
+nextConfig.outputFileTracingRoot = process.cwd();
+
 export default nextConfig;

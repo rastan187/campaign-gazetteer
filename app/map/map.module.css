@@ -101,6 +101,18 @@
   position: absolute;
 }
 
+.highlightOverlay { position: absolute; inset: 0; z-index: 20; pointer-events: none; overflow: visible; }
+.areaHex { stroke: #ffe08a; stroke-width: 4; stroke-linejoin: round; fill: rgb(255 213 97 / 16%); }
+.selectedOutline { stroke: #fff4ce; stroke-width: 3; stroke-linejoin: round; fill: none; }
+.areaSummary { margin-bottom: 24px; padding-bottom: 22px; border-bottom: 1px solid #6b6555; }
+.areaSummary h2 { margin-top: 10px; font-size: 29px; line-height: 1.15; }
+.areaSummary > p:not(.detailCoordinate) { font-size: 16px; line-height: 1.55; }
+.areaSummary a { color: #dfc489; text-decoration: underline; text-underline-offset: 3px; }
+.areaCoordinates { color: #ffe08a; font-weight: 600; }
+.areaHint { color: var(--map-muted); }
+.areaActions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.areaActions button { padding: 9px 11px; border: 1px solid #66634f; border-radius: 4px; background: transparent; cursor: pointer; }
+
 .tile {
   position: absolute;
   inset: 0;
@@ -226,6 +238,12 @@
 }
 
 .fieldNotes .detailCoordinate { margin-bottom: 10px; }
+
+.wikiEntries { margin-top: 24px; padding-top: 20px; border-top: 1px solid #6b6555; }
+.wikiEntries h3 { margin: 0 0 16px; font-size: 18px; color: #eee5d2; }
+.wikiEntries > div + div { margin-top: 20px; }
+.wikiEntries a { color: #dfc489; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.wikiEntries p { margin: 8px 0 0; color: #cbc7b9; font-size: 16px; line-height: 1.55; }
 
 .legend {
   display: grid;

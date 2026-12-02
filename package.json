@@ -9,11 +9,18 @@
     "dev": "vinext dev",
     "build": "vinext build",
     "build:pages": "next build",
+    "wiki:setup": "node scripts/wiki.mjs setup",
+    "wiki:import": "node scripts/wiki.mjs import",
+    "wiki:build": "node scripts/wiki.mjs build",
+    "wiki:preview": "node scripts/wiki.mjs preview",
+    "site:publish": "node scripts/publish-site.mjs",
+    "site:check": "node scripts/publish-site.mjs --check",
+    "test:pages": "node --test tests/map-details.test.mjs tests/map-selection.test.mjs tests/map-publication-rules.test.mjs tests/wiki-publication.test.mjs tests/wiki-sections.test.mjs tests/wiki-rendered.test.mjs tests/public-pages.test.mjs tests/inventory-undo.test.mjs tests/site-release.test.mjs",
     "map:build": "node scripts/build-hex-map.mjs",
     "map:check": "node scripts/check-player-map.mjs",
     "map:publish": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/publish-map.ps1",
     "start": "vinext start",
-    "test": "npm run build && node --test tests/rendered-html.test.mjs",
+    "test": "node --test tests/map-publication-rules.test.mjs && npm run build && node --test tests/rendered-html.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate"
   },
@@ -23,7 +30,9 @@
     "react": "19.2.6",
     "react-dom": "19.2.6",
     "react-markdown": "^10.1.0",
-    "remark-gfm": "^4.0.1"
+    "remark-gfm": "^4.0.1",
+    "unified": "11.0.5",
+    "remark-parse": "11.0.0"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.37.1",

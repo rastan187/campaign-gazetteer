@@ -12,7 +12,7 @@ createServer(async (request, response) => {
     if (pathname === "/__preview/phone") {
       const page = url.searchParams.get("page") ?? "";
       const width = Number(url.searchParams.get("width") ?? 390);
-      if (!["", "map/", "house-rules/", "campaign-primer/", "characters/", "missing/"].includes(page) || ![320, 390, 768].includes(width)) throw new Error("Not found");
+      if (!["", "wiki/", "wiki/settlements/chasm-base-camp", "wiki/party-knowledge/prison-beneath-the-hills", "map/", "map/#entry=party-knowledge%2Fprison-beneath-the-hills", "house-rules/", "campaign-primer/", "characters/", "missing/"].includes(page) || ![320, 390, 768].includes(width)) throw new Error("Not found");
       response.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" });
       response.end(`<!doctype html><html lang="en"><title>Responsive layout preview</title><body style="margin:0;background:#222;display:flex;justify-content:center"><iframe title="${width} pixel preview" src="${prefix}/${page}" style="border:0;width:${width}px;height:844px;background:#f4eddb"></iframe></body></html>`);
       return;
@@ -21,7 +21,12 @@ createServer(async (request, response) => {
     if (!pathname.startsWith(`${prefix}/`)) throw new Error("Not found");
     let path = resolve(root, `.${pathname.slice(prefix.length)}`);
     if (path !== root && !path.startsWith(root + sep)) throw new Error("Not found");
-    if ((await stat(path)).isDirectory()) path = resolve(path, "index.html");
+    try {
+      if ((await stat(path)).isDirectory()) path = resolve(path, "index.html");
+    } catch (error) {
+      if (error.code !== "ENOENT" || !pathname.startsWith(`${prefix}/wiki/`) || extname(path)) throw error;
+      path += ".html";
+    }
     const body = await readFile(path);
     response.writeHead(200, { "content-type": mime[extname(path)] ?? "application/octet-stream", "cache-control": "no-store" });
     response.end(body);
@@ -29,4 +34,4 @@ createServer(async (request, response) => {
     response.writeHead(404, { "content-type": "text/html; charset=utf-8" });
     response.end(await readFile(resolve(root, "404.html")));
   }
-}).listen(4173, "127.0.0.1", () => console.log(`Preview: http://127.0.0.1:4173${prefix}/`));
+}).listen(Number(process.env.PREVIEW_PORT ?? 4173), "127.0.0.1", () => console.log(`Preview: http://127.0.0.1:${process.env.PREVIEW_PORT ?? 4173}${prefix}/`));

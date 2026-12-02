@@ -56,3 +56,9 @@ next-env.d.ts
 
 # unrelated local diagnostics
 /lora_diagnostics/
+
+# Quartz engine/dependencies and machine-local Obsidian source selection
+/wiki-engine/
+/.wiki.local.json
+/wiki/.content-next/
+/wiki/.content-previous/

@@ -39,6 +39,12 @@ jobs:
           GITHUB_PAGES: "true"
           NEXT_PUBLIC_SITE_URL: "https://rastan187.github.io/campaign-gazetteer"
 
+      - name: Build Quartz wiki from the approved public snapshot
+        run: npm run wiki:build -- --snapshot
+
+      - name: Check publication and exported pages
+        run: npm run test:pages
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

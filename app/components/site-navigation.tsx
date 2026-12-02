@@ -5,6 +5,8 @@ import { useRef, useState } from "react";
 import { navigation, type SearchEntry } from "../../content/navigation";
 import styles from "./site-navigation.module.css";
 
+const sitePrefix = process.env.NEXT_PUBLIC_SITE_PREFIX ?? "";
+
 function normalize(value: string) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
@@ -19,10 +21,10 @@ export function SiteNavigation({ current, dark, entries }: { current: string; da
   )).sort((a, b) => Number(normalize(b.title).includes(normalize(query))) - Number(normalize(a.title).includes(normalize(query)))) : [];
 
   function links() {
-    return navigation.map((item) => <Link key={item.href} href={item.href}
+    return navigation.map((item) => { const NavLink = "standalone" in item ? "a" : Link; return <NavLink key={item.href} href={"standalone" in item ? `${sitePrefix}${item.href}` : item.href}
       target={"external" in item ? "_blank" : undefined} rel={"external" in item ? "noreferrer" : undefined}
       aria-current={current === item.href ? "page" : undefined}
-      onClick={() => { if (menu.current) menu.current.open = false; }}>{item.label}{"external" in item ? " ↗" : ""}{"external" in item && <span className="visually-hidden"> (Google Sheets, opens in a new tab)</span>}</Link>);
+      onClick={() => { if (menu.current) menu.current.open = false; }}>{item.label}{"external" in item ? " ↗" : ""}{"external" in item && <span className="visually-hidden"> (Google Sheets, opens in a new tab)</span>}</NavLink>; });
   }
 
   return (
@@ -48,9 +50,9 @@ export function SiteNavigation({ current, dark, entries }: { current: string; da
         <input id="campaign-search" type="search" autoFocus value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try luck, Xiiom, or a hex coordinate…" />
         <p className={styles.status} role="status">{terms.length ? `${results.length} result${results.length === 1 ? "" : "s"}${results.length > 30 ? " · showing the first 30" : ""}` : "Search published reference material. Character records are not searched."}</p>
         {terms.length > 0 && results.length === 0 && <p>Try a shorter name or another word. You can also browse the pages from the menu.</p>}
-        <ul className={styles.results}>{results.slice(0, 30).map((entry) => <li key={entry.href}>
-          <Link href={entry.href} onClick={() => dialog.current?.close()}><span>{entry.type}</span><strong>{entry.title}</strong><p>{entry.excerpt}</p></Link>
-        </li>)}</ul>
+        <ul className={styles.results}>{results.slice(0, 30).map((entry) => { const standalone = entry.href.startsWith("/wiki/") || entry.href.startsWith("/map/"); const ResultLink = standalone ? "a" : Link; return <li key={entry.href}>
+          <ResultLink href={standalone ? `${sitePrefix}${entry.href}` : entry.href} onClick={() => dialog.current?.close()}><span>{entry.type}</span><strong>{entry.title}</strong><p>{entry.excerpt}</p></ResultLink>
+        </li>; })}</ul>
       </dialog>
     </header>
   );

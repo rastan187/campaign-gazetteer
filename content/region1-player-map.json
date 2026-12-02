@@ -5,7 +5,7 @@
   "flatTop": false,
   "topStaggered": false,
   "generatedFrom": "region1_101526.map",
-  "knownLocationCount": 21,
+  "knownLocationCount": 22,
   "cells": [
     {
       "index": 0,
@@ -4194,7 +4194,7 @@
       "coordinate": "0608",
       "column": 6,
       "row": 8,
-      "title": "TK Fort",
+      "title": "Penitencia",
       "description": "",
       "tiles": [
         {
@@ -10468,7 +10468,7 @@
       "coordinate": "0819",
       "column": 8,
       "row": 19,
-      "title": "TK Fort",
+      "title": "Fort Friendly",
       "description": "",
       "tiles": [
         {
@@ -12080,7 +12080,7 @@
       "coordinate": "2521",
       "column": 25,
       "row": 21,
-      "title": "TK Fort",
+      "title": "Centinelas",
       "description": "",
       "tiles": [
         {
@@ -12966,7 +12966,7 @@
       "coordinate": "1523",
       "column": 15,
       "row": 23,
-      "title": "",
+      "title": "Tomuq",
       "description": "",
       "tiles": [
         {
@@ -12984,6 +12984,12 @@
         {
           "layer": "1",
           "asset": "blue-trees-4-6f474e701f.png",
+          "rotation": 0,
+          "mirror": false
+        },
+        {
+          "layer": "Built 2",
+          "asset": "village-9-c2399799ad.png",
           "rotation": 0,
           "mirror": false
         }

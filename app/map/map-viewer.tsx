@@ -12,6 +12,19 @@ import {
   type WheelEvent as ReactWheelEvent,
 } from "react";
 import styles from "./map.module.css";
+import { readMapSelection, mapSelectionHash, selectionForHex, hexPosition, hexBounds } from "./map-selection";
+import { mapDetails, type WikiRecord, type WikiRequest } from "./map-details";
+
+function RequestSections({ requests = [], sitePrefix }: { requests?: WikiRequest[]; sitePrefix: string }) {
+  const active = requests.filter((request) => request.status === "active");
+  const past = requests.filter((request) => request.status !== "active");
+  const list = (entries: WikiRequest[]) => <ul>{entries.map((request) => <li key={request.href}>
+    <a href={`${sitePrefix}${request.href}`}>{request.title}</a> · {request.statusLabel}
+    <p>{request.summary}</p>
+  </li>)}</ul>;
+  return <>{active.length > 0 && <section aria-label="Outstanding requests"><h3>Outstanding requests</h3>{list(active)}</section>}
+    {past.length > 0 && <details><summary>Past requests</summary>{list(past)}</details>}</>;
+}
 
 type MapTile = {
   layer: string;
@@ -37,6 +50,8 @@ type PlayerMap = {
   knownLocationCount: number;
   cells: MapCell[];
 };
+
+const sitePrefix = process.env.NEXT_PUBLIC_SITE_PREFIX ?? "";
 
 type ViewTransform = {
   x: number;
@@ -64,14 +79,26 @@ export function MapViewer({ map }: { map: PlayerMap }) {
   const draggedRef = useRef(false);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef<{ distance: number; worldX: number; worldY: number; scale: number } | null>(null);
-  const initialized = useRef(false);
   const [selectedCell, setSelectedCell] = useState<MapCell | null>(null);
+  const [wikiRecords, setWikiRecords] = useState<WikiRecord[]>([]);
+  const [activeEntryHref, setActiveEntryHref] = useState<string | null>(null);
+  const { activeEntry, primaryEntry, sameLocation, relatedEntries } = mapDetails(wikiRecords, selectedCell, activeEntryHref);
+  const [outlinesVisible, setOutlinesVisible] = useState(true);
+  const highlightedHexes = new Set(outlinesVisible ? primaryEntry?.hexes ?? [] : []);
+  useEffect(() => { setOutlinesVisible(true); setLinkStatus(""); }, [primaryEntry?.href]);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${sitePrefix}/wiki/map-links.json`, { signal: controller.signal })
+      .then((response) => response.ok ? response.json() : { records: [] })
+      .then((data) => { if (!controller.signal.aborted && Array.isArray(data.records)) setWikiRecords(data.records.filter((record: WikiRecord) => record.map === "region-i" && Array.isArray(record.hexes) && typeof record.href === "string" && record.href.startsWith("/wiki/"))); })
+      .catch(() => { /* The map's existing field notes remain available without wiki data. */ });
+    return () => controller.abort();
+  }, []);
   const [view, setView] = useState<ViewTransform>({ x: 0, y: 0, scale: 0.3 });
   const [query, setQuery] = useState("");
   const [detailsOpen, setDetailsOpen] = useState(true);
   const [linkStatus, setLinkStatus] = useState("");
   const [tileError, setTileError] = useState(false);
-  const storageKey = `campaign-map-view:${map.name}:${map.width}x${map.height}`;
   const knownLocations = map.cells.filter((cell) => cell.title);
   const matches = (query.trim() ? map.cells : knownLocations).filter((cell) => `${cell.title} ${cell.coordinate}`.toLowerCase().includes(query.trim().toLowerCase()));
 
@@ -109,15 +136,6 @@ export function MapViewer({ map }: { map: PlayerMap }) {
     if (!viewport) return;
 
     fitMap();
-    try {
-      const saved = JSON.parse(sessionStorage.getItem(storageKey) ?? "null");
-      if (saved && Number.isFinite(saved.scale) && Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
-        if (saved.width === viewport.clientWidth && saved.height === viewport.clientHeight) setView({ x: saved.x, y: saved.y, scale: Math.max(MIN_SCALE, Math.min(MAX_SCALE, saved.scale)) });
-        const cell = map.cells.find((cell) => cell.coordinate === saved.coordinate);
-        if (cell) setSelectedCell(cell);
-      }
-    } catch { /* A map remains usable when browser storage is unavailable. */ }
-    initialized.current = true;
     let width = viewport.clientWidth;
     let height = viewport.clientHeight;
     const observer = new ResizeObserver(() => {
@@ -130,15 +148,7 @@ export function MapViewer({ map }: { map: PlayerMap }) {
     });
     observer.observe(viewport);
     return () => observer.disconnect();
-  }, [fitMap, storageKey, map.cells]);
-
-  useEffect(() => {
-    const viewport = viewportRef.current;
-    if (!initialized.current || !viewport) return;
-    const save = () => { try { sessionStorage.setItem(storageKey, JSON.stringify({ ...view, coordinate: selectedCell?.coordinate, width: viewport.clientWidth, height: viewport.clientHeight })); } catch { /* Optional preference only. */ } };
-    const timer = window.setTimeout(save, 150);
-    return () => { window.clearTimeout(timer); save(); };
-  }, [storageKey, view, selectedCell]);
+  }, [fitMap]);
 
   function centerOn(cell: MapCell) {
     const viewport = viewportRef.current;
@@ -148,27 +158,51 @@ export function MapViewer({ map }: { map: PlayerMap }) {
     setView((current) => { const scale = Math.max(current.scale, .5); return { scale, x: viewport.clientWidth / 2 - x * scale, y: viewport.clientHeight / 2 - y * scale }; });
   }
 
-  function selectCell(cell: MapCell, center = false) {
+  const fitArea = useCallback((coordinates: string[]) => {
+    const viewport = viewportRef.current;
+    const bounds = hexBounds(map.cells.filter((cell) => coordinates.includes(cell.coordinate)), TILE_SIZE);
+    if (!viewport || !bounds) return;
+    const toolsSpace = viewport.clientWidth < 420 ? 118 : 76;
+    const padding = 48;
+    const scale = Math.max(MIN_SCALE, Math.min(1.25,
+      (viewport.clientWidth - padding) / bounds.width,
+      (viewport.clientHeight - toolsSpace - padding) / bounds.height));
+    setView({ scale,
+      x: viewport.clientWidth / 2 - (bounds.left + bounds.width / 2) * scale,
+      y: toolsSpace + (viewport.clientHeight - toolsSpace) / 2 - (bounds.top + bounds.height / 2) * scale,
+    });
+  }, [map.cells]);
+
+  useEffect(() => {
+    if (activeEntry) { setDetailsOpen(true); fitArea(activeEntry.hexes); }
+  }, [activeEntry, fitArea]);
+
+  function selectCell(cell: MapCell, center = false, fromIndex = false) {
     setSelectedCell(cell);
     setDetailsOpen(true);
-    const hash = `#hex-${cell.coordinate}`;
+    const selection = selectionForHex(activeEntry, cell, fromIndex);
+    setActiveEntryHref(selection.entryHref);
+    const hash = mapSelectionHash(selection.entryHref, selection.coordinate);
     if (window.location.hash !== hash) window.history.pushState(null, "", hash);
     if (center) centerOn(cell);
   }
 
   useEffect(() => {
-    function readHash(fromHistory = false) {
-      const match = window.location.hash.match(/^#hex-(\d{4})$/);
-      if (!match) { if (fromHistory && !window.location.hash) setSelectedCell(null); return; }
-      const cell = map.cells.find((cell) => cell.coordinate === match[1]);
-      if (cell) { setSelectedCell(cell); setDetailsOpen(true); centerOn(cell); }
+    function readHash() {
+      const selection = readMapSelection(window.location.hash);
+      setActiveEntryHref(selection.entryHref);
+      if (selection.entryHref && !selection.coordinate) { setSelectedCell(null); return; }
+      if (!selection.coordinate) { setSelectedCell(null); fitMap(); return; }
+      const cell = map.cells.find((cell) => cell.coordinate === selection.coordinate);
+      setSelectedCell(cell ?? null);
+      if (cell) { setDetailsOpen(true); centerOn(cell); }
     }
     readHash();
-    const onHistory = () => readHash(true);
+    const onHistory = () => readHash();
     window.addEventListener("hashchange", onHistory);
     window.addEventListener("popstate", onHistory);
     return () => { window.removeEventListener("hashchange", onHistory); window.removeEventListener("popstate", onHistory); };
-  }, [map.cells]);
+  }, [map.cells, fitMap]);
 
   function panBy(x: number, y: number) { setView((current) => ({ ...current, x: current.x + x, y: current.y + y })); }
 
@@ -355,7 +389,7 @@ export function MapViewer({ map }: { map: PlayerMap }) {
             {map.cells.map((cell) => {
               const left = (cell.column - 1) * X_STEP + ((cell.row - 1) % 2) * ROW_OFFSET;
               const top = (cell.row - 1) * Y_STEP;
-              const isSelected = selectedCell?.coordinate === cell.coordinate;
+              const isSelected = selectedCell?.coordinate === cell.coordinate && (outlinesVisible || !primaryEntry?.hexes.includes(cell.coordinate));
 
               return (
                 <div
@@ -398,36 +432,64 @@ export function MapViewer({ map }: { map: PlayerMap }) {
                 </div>
               );
             })}
+            <svg className={styles.highlightOverlay} width={world.width} height={world.height} viewBox={`0 0 ${world.width} ${world.height}`} aria-hidden="true">
+              {map.cells.filter((cell) => highlightedHexes.has(cell.coordinate) || (selectedCell?.coordinate === cell.coordinate && (outlinesVisible || !primaryEntry?.hexes.includes(cell.coordinate)))).map((cell) => {
+                const { x, y } = hexPosition(cell, TILE_SIZE);
+                const points = [[88, 8], [158, 48], [158, 128], [88, 168], [18, 128], [18, 48]].map(([dx, dy]) => `${x + dx},${y + dy}`).join(" ");
+                return <polygon key={cell.coordinate} points={points} vectorEffect="non-scaling-stroke" className={highlightedHexes.has(cell.coordinate) ? styles.areaHex : styles.selectedOutline} data-highlighted-hex={highlightedHexes.has(cell.coordinate) ? cell.coordinate : undefined} />;
+              })}
+            </svg>
           </div>
         </div>
 
         <aside className={`${styles.details} ${!detailsOpen ? styles.detailsCollapsed : ""}`}>
           <button className={styles.detailsToggle} type="button" aria-expanded={detailsOpen} aria-controls="map-details" onClick={() => setDetailsOpen(!detailsOpen)}>{detailsOpen ? "Hide details & locations ↓" : "Show details & locations ↑"}</button>
           <div id="map-details" hidden={!detailsOpen}>
+          {primaryEntry && <section className={styles.areaSummary} aria-label="Location summary">
+            <p className={styles.detailCoordinate}>{primaryEntry.location === "approximate" ? "Reported area" : primaryEntry.hexes.length === 1 ? "Hex" : "Known area"} · {primaryEntry.hexes.join(" · ")}</p>
+            <h2>{primaryEntry.title}</h2>
+            {primaryEntry.statusLabel && <p><strong>{primaryEntry.statusLabel}</strong></p>}
+            <p>{primaryEntry.summary}</p>
+            <RequestSections requests={primaryEntry.requests} sitePrefix={sitePrefix} />
+            {primaryEntry.location === "approximate" && <p className={styles.areaHint}>The party knows the broad area. No precise site is marked.</p>}
+            <a href={`${sitePrefix}${primaryEntry.href}`}>Read full entry</a>
+            <div className={styles.areaActions}>
+              <button type="button" onClick={() => { setOutlinesVisible(true); fitArea(primaryEntry.hexes); }}>Fit location</button>
+              <button type="button" aria-pressed={outlinesVisible} onClick={() => setOutlinesVisible(!outlinesVisible)}>{outlinesVisible ? "Hide outlines" : "Show outlines"}</button>
+            </div>
+          </section>}
           <div className={styles.fieldNotes} aria-live="polite" aria-atomic="true">
           {selectedCell ? (
             <>
-              <p className={styles.detailCoordinate}>Hex {selectedCell.coordinate}</p>
-              <h2>{selectedCell.title || "Open country"}</h2>
-              <p>
-                {selectedCell.description || "No discovery has been recorded here yet."}
-              </p>
+              {!sameLocation && <><p className={styles.detailCoordinate}>Hex {selectedCell.coordinate}</p>
+              <h2>{selectedCell.title || "Open country"}</h2></>}
+              {selectedCell.description ? <>{sameLocation && <h3>Field notes</h3>}<p>{selectedCell.description}</p></> : !primaryEntry && relatedEntries.length === 0 ? <p>No discovery has been recorded here yet.</p> : null}
+              {relatedEntries.length > 0 && <section className={styles.wikiEntries} aria-label="Related wiki entries">
+                <h3>Related entries</h3>
+                {relatedEntries.map((record) => <div key={record.href}>
+                  <a href={`${sitePrefix}${record.href}`}>{record.title}</a>
+                  {record.statusLabel && <p><strong>{record.statusLabel}</strong></p>}
+                  <p>{record.summary}</p>
+                  <RequestSections requests={record.requests} sitePrefix={sitePrefix} />
+                </div>)}
+              </section>}
             </>
-          ) : (
+          ) : !primaryEntry ? (
             <>
               <h2>Select a hex</h2>
               <p>Tap a hex to read what the party knows about it.</p>
             </>
-          )}
+          ) : null}
           </div>
-          {selectedCell && <button className={styles.copyLink} type="button" onClick={async () => {
-            try { const url = new URL(window.location.href); url.hash = `hex-${selectedCell.coordinate}`; await navigator.clipboard.writeText(url.href); setLinkStatus("Link copied"); } catch { setLinkStatus(`Share this page with #hex-${selectedCell.coordinate} at the end of its address.`); }
-          }}>Copy hex link</button>}
+          {(selectedCell || activeEntry) && <button className={styles.copyLink} type="button" onClick={async () => {
+            const hash = mapSelectionHash(activeEntryHref, selectedCell?.coordinate ?? null);
+            try { const url = new URL(window.location.href); url.hash = hash; await navigator.clipboard.writeText(url.href); setLinkStatus("Link copied"); } catch { setLinkStatus(`Share this page with ${hash} at the end of its address.`); }
+          }}>{activeEntry ? "Copy area link" : "Copy hex link"}</button>}
           <p role="status" className={styles.linkStatus}>{linkStatus}</p>
           <details className={styles.locationIndex} open><summary>Find a location or hex</summary>
             <label htmlFor="map-search">Location name or coordinate</label><input id="map-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Name or hex, e.g. 0101" />
             <p>{query ? `${matches.length} match${matches.length === 1 ? "" : "es"}` : `${knownLocations.length} known locations`}</p>
-            <ul>{matches.slice(0, 50).map((cell) => <li key={cell.coordinate}><button type="button" onClick={() => selectCell(cell, true)} aria-pressed={selectedCell?.coordinate === cell.coordinate}><span>{cell.title || "Open country"}</span><span>{cell.coordinate}</span></button></li>)}</ul>
+            <ul>{matches.slice(0, 50).map((cell) => <li key={cell.coordinate}><button type="button" onClick={() => selectCell(cell, true, true)} aria-pressed={selectedCell?.coordinate === cell.coordinate}><span>{cell.title || "Open country"}</span><span>{cell.coordinate}</span></button></li>)}</ul>
             {matches.length === 0 && <p>No match. Try a four-digit hex coordinate or part of a location name.</p>}
             {matches.length > 50 && <p>Showing 50 results. Enter more of the name or coordinate.</p>}
           </details>
