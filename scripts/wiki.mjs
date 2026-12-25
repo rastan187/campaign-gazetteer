@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
 import { importWiki } from "./wiki-content.mjs";
+import { finishPages } from "./player/finish.mjs";
 
 const root = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const settings = JSON.parse(await readFile(path.join(root, "wiki/config.json"), "utf8"));
@@ -96,6 +97,14 @@ async function sync(yaml, selection) {
 async function buildWiki() {
   await run(process.execPath, ["quartz/bootstrap-cli.mjs", "build", "--directory", content, "--output", output, "--concurrency", "2"], engine);
   await copyFile(path.join(root, "wiki/map-links.json"), path.join(output, "map-links.json"));
+  await run(process.execPath, ["scripts/player/journal/build.cjs"], root);
+  const calendar = path.join(root,"out/calendar");
+  await mkdir(calendar,{recursive:true});
+  for (const asset of ["index.html","calendar.js","calendar.css"]) {
+    await copyFile(path.join(root,"scripts/player/calendar",asset),path.join(calendar,asset));
+  }
+  await copyFile(path.join(root,"wiki/calendar.json"),path.join(calendar,"days.json"));
+  await finishPages(path.join(root,"out"));
 }
 
 async function main() {
@@ -105,6 +114,10 @@ async function main() {
   if (command === "setup") { console.log("Quartz engine is ready."); return; }
   if (!["import", "build", "site-build", "preview"].includes(command)) throw new Error("Use setup, import, build, site-build, or preview.");
   await sync(yaml, selection);
+  if (selection && existsSync(path.join(root,"prototypes/calendar/records.cjs"))) {
+    const calendar=createRequire(import.meta.url)("../prototypes/calendar/records.cjs");
+    await writeFile(path.join(root,"wiki/calendar.json"),JSON.stringify(calendar.player(calendar.read()))+"\n");
+  }
   if (command === "import") return;
   if (command === "preview" || command === "site-build") {
     await run(process.execPath, ["node_modules/next/dist/bin/next", "build", "--webpack"], root, { ...childEnv, GITHUB_PAGES: "true", NEXT_PUBLIC_SITE_URL: "https://rastan187.github.io/campaign-gazetteer" });

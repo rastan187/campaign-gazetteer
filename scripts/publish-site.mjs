@@ -58,6 +58,8 @@ async function publicSnapshot() {
   const map = await jsonOr(path.join(root, "content/region1-player-map.json"));
   const result = await importWiki({ source: local.source, publication:local.publication, destination: path.join(folder, "wiki/content"), yaml, slugify: slugifyFilePath, validHexes: new Set(map.cells.map((cell) => cell.coordinate)) });
   await writeJson(path.join(folder, "wiki/map-links.json"), { records: result.records });
+  const calendar = createRequire(import.meta.url)("../prototypes/calendar/records.cjs");
+  await writeJson(path.join(folder, "wiki/calendar.json"), calendar.player(calendar.read()));
   console.log(`Selected ${result.noteCount} public notes and ${result.assetCount} referenced assets from Obsidian.`);
   return folder;
 }
@@ -120,7 +122,7 @@ async function main() {
     if (bootstrap.length) console.log("The first publication includes the reviewed Quartz/map setup and publisher from the explicit release file list.");
     const stateFile = path.join(releaseRoot, "published-state.json");
     const state = await jsonOr(stateFile, { files: {} });
-    candidate = await makeCandidate({ root, releaseRoot, paths: [...bootstrap, "wiki/content", "wiki/map-links.json", ...includes], snapshotRoot, state });
+    candidate = await makeCandidate({ root, releaseRoot, paths: [...bootstrap, "wiki/content", "wiki/map-links.json", ...(!snapshotRoot?[]:["wiki/calendar.json"]), ...includes], snapshotRoot, state });
     Object.assign(report, { candidate: candidate.checkout, changedFiles: candidate.changed, base: candidate.base });
     console.log(`${candidate.changed.length} file(s) selected for this release:`);
     for (const file of candidate.changed) console.log(`  ${file}`);

@@ -1,0 +1,102 @@
+@font-face{font-family:Book;src:local("FuturaBT-Book"),local("Futura Book")}
+@font-face{font-family:Book;src:local("Futura-Bold"),local("Futura Bold");font-weight:bold;unicode-range:U+0000-00B6,U+00B8-10FFFF}
+*{box-sizing:border-box}
+:root{--ink:#191b1a;--paper:#fffef8;--blue:#173960;--line:#b6b5a9;--red:#923019}
+body{margin:0 auto;width:min(1160px,93%);color:var(--ink);background:var(--paper);font:17px/1.32 Book,Futura,"Century Gothic",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit;background:transparent;border:0;padding:0;border-radius:0}
+button,select,a{cursor:pointer;color:var(--blue)}
+button:hover,a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid #ae4e1e;outline-offset:2px;z-index:2}
+header,footer,.row,.heading,nav,.entry,dl div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:16px 0 10px;border-bottom:2px solid;font-size:14px}
+header a{font-weight:bold;text-underline-offset:3px}
+footer{display:block;border-top:1px solid;margin:34px 0;padding-top:12px;font-size:14px}
+.heading{margin:22px 0}
+.eyebrow,h1,h3,#listTitle{text-transform:uppercase}
+.eyebrow{font-weight:bold;letter-spacing:.075em;font-size:13px;color:var(--red);white-space:pre-wrap}
+h1,h2,h3,p,dl,dd{margin:0}
+h1{font-size:clamp(38px,5.4vw,68px);line-height:1;letter-spacing:-.045em;margin-top:4px}
+nav{gap:0;border-block:1px solid}
+nav button{min-height:41px;padding:0 13px;font-size:23px;font-family:Arial,sans-serif}
+nav button:disabled{color:#b6b4aa;cursor:default;text-decoration:none}
+#today{font:bold 15px Book,Futura,sans-serif;border-inline:1px solid var(--line)}
+.layout{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(280px,1fr);gap:3.4%}
+#grid,#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+#week{color:var(--paper);background:var(--ink);text-align:center;font-size:14px;padding:7px 0}
+#grid{border-left:1px solid var(--line)}
+.day{height:clamp(86px,7.6vw,107px);display:flex;flex-direction:column;text-align:left;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 8px;position:relative;color:var(--ink)}
+.day:hover{background:#ebe9de;text-decoration:none}
+.day .row{width:100%;font-size:19px;gap:1px}
+.day[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--blue);background:#e6ebed}
+.day[aria-current]{background:var(--blue);color:white}
+.day[aria-current] svg{color:var(--ink);background:var(--paper);border-radius:50%}
+.weather{margin-top:auto;text-align:left;font-size:13px;color:#535650;line-height:1.1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.caption[draggable]{cursor:grab}
+.day strong{margin-top:auto;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.caption{font-size:14px;line-height:1.14;margin-top:4px;color:var(--blue);overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.day[aria-current] .caption{color:white}
+.day small{font-size:12px}
+aside{border-top:3px double;padding-top:12px;min-width:0}
+h2{font-size:24px;letter-spacing:-.035em;line-height:1.15;margin:4px 0}
+svg{flex-shrink:0}
+.day svg{height:auto;aspect-ratio:1}
+h3,#listTitle{font-size:17px;letter-spacing:.02em}
+h3{margin:21px 0 7px;border-bottom:1px solid;padding-bottom:4px}
+dl{margin-top:9px;font-size:16px}
+dl div{padding:4px 0;align-items:baseline;border-bottom:1px dotted var(--line)}
+dt{color:#514e46}
+dd{text-align:right;max-width:66%}
+.note{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+.actions{margin-top:16px;font-size:16px}
+.primary{background:var(--blue);color:white;font:bold 14px Book,sans-serif;padding:12px 16px}
+.list{margin-top:24px}
+.list>.row{border-bottom:2px solid;padding-bottom:5px}
+.entry{text-align:left;width:100%;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}
+aside .entry{font-weight:bold;border:0}
+.entry span{flex:1;overflow-wrap:anywhere;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.entry b{min-width:50px;color:var(--ink);font-size:14px}
+.entry small{color:var(--red);font-weight:normal;text-align:right}
+.list p{margin:10px 0}
+dialog{background:var(--paper);color:var(--ink);border:2px solid;width:min(465px,95vw);padding:20px 25px;max-height:95dvh}
+dialog::backdrop{background:#121c27a3}
+#close{font:30px Arial}
+label{display:block;font-weight:bold;font-size:14px;margin:14px 0 4px}
+input,textarea,form select{display:block;width:100%;border:1px solid #989789;padding:7px;background:white;font:17px Book,sans-serif;color:var(--ink);margin-top:4px}
+textarea{resize:vertical}
+.pair{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+#source,small{font-size:14px}
+[role=alert]{color:var(--red)}
+[hidden]{display:none}
+@media(max-width:980px){
+ .weather{display:none}
+ #week span{display:none}.day{padding:5px}.day .row{font-size:16px}.day svg{width:14px}
+}
+@media(max-width:760px){
+ .layout,.left{display:contents}main{display:flex;flex-direction:column}
+ aside{order:2;margin-top:18px}.list{order:3}#error{order:4}
+ .heading{margin:17px 0 12px;align-items:end}
+ h1{font-size:clamp(23px,5.4vw,40px)}.eyebrow{font-size:10px;letter-spacing:.035em}
+ nav button{padding:0 6px;font-size:18px;min-height:34px}#today{font-size:12px}
+ .day{height:67px}.day .row{font-size:15px}
+ header{font-size:12px}.caption{font-size:12px}
+ #week{font-size:12px}
+}
+@media(max-width:545px){
+ .day{height:58px;padding:4px}.day svg{width:11px}
+ .caption{font-size:0;width:8px;height:8px;background:currentColor;border-radius:50%}
+ .day small{position:absolute;left:17px;top:23px;font-size:11px}
+ .day strong{font-size:8px}
+ .heading{flex-wrap:wrap;gap:6px}#today{padding-inline:5px}
+ dialog{padding:15px}.pair{gap:5px}
+}
+#grid.hinge{grid-template-columns:1fr;border-top:1px solid}
+#jump{font-size:15px;padding:5px}
+.reviewBox{margin-top:18px}
+.reviewBox summary{cursor:pointer;font-weight:bold;color:var(--red);font-size:16px}
+.reviewBox details{margin-top:12px}
+.reviewBox button{text-decoration:underline}
+.reviewBox p{margin-top:12px;font-weight:bold}
+.heading{flex-wrap:wrap}
+@media(max-width:760px){.reviewBox{order:3}#jump{font-size:14px}}
+
+header,header nav{flex-wrap:wrap}header nav{border:0;gap:8px 16px}

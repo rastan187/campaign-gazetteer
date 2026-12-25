@@ -1,10 +1,10 @@
 ---
-title: Elmar at Kiln Hollow
 publish: true
+title: Elmar at Kiln Hollow
 kind: knowledge
+summary: The party found Elmar alive at Kiln Hollow, his bones practically
+  liquefied. Xochiya wants news of him.
 category: request
-summary: Xochiya wants news of her son Elmar, believed to be with the quarrymen
-  experimenting with corkscrew resin in Kiln Hollow.
 status: active
 resolution: ""
 people:
@@ -15,10 +15,9 @@ places:
 ---
 > **Status: Active**
 
+## What the party found
 
-## Rumor
-
-Matron Xochiya hopes that kind adventurers will discover the whereabouts of her son, former quarry worker Elmar. She believes he is in Kiln Hollow where the surviving quarrymen have begun experimenting with the corkscrew resin and getting all fucked up.
+Matron Xochiya was right. Her son was at Kiln Hollow with the surviving quarrymen experimenting with corkscrew resin. The party found him alive but all fucked up, his bones basically liquefied.
 
 ## Request
 

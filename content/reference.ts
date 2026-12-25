@@ -43,7 +43,7 @@ export function publicSearchEntries(): SearchEntry[] {
     }));
   }
   for (const nation of nations) entries.push({
-    title: nation.name, href: `/#${nation.id}`, type: "Realm",
+    title: nation.name, href: `/realms/#${nation.id}`, type: "Realm",
     excerpt: nation.description, keywords: `${nation.capital} ${nation.siteName} ${nation.siteDescription}`,
   });
   for (const cell of map.cells.filter((cell) => cell.title)) entries.push({

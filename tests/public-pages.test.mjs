@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
-const routes = ["", "campaign-primer/", "map/", "house-rules/", "characters/"];
+const routes = ["", "realms/", "campaign-primer/", "map/", "house-rules/", "characters/"];
 
 test("all existing routes still export and the four reference pages share navigation", async () => {
   for (const route of routes) {
@@ -36,7 +36,11 @@ test("every existing rule and primer heading retains its exact public anchor", a
 });
 
 test("realm anchors and Pinterest fallback links survive; moodboards start expanded", async () => {
-  const html = await read("out/index.html");
+  const home = await read("out/index.html");
+  assert.match(home, /<h1>Campaign Gazetteer<\/h1>/);
+  assert.match(home, /href="\/campaign-gazetteer\/realms\/"/);
+  assert.doesNotMatch(home, /data-pin-do="embedBoard"/);
+  const html = await read("out/realms/index.html");
   for (const id of ["xiiom", "kumoi", "namarath", "endulia", "serevan-empire", "top"]) assert.match(html, new RegExp(`id="${id}"`));
   assert.equal((html.match(/Hide moodboard/g) ?? []).length, 5);
   assert.equal((html.match(/data-pin-do="embedBoard"/g) ?? []).length, 5);

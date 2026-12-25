@@ -24,6 +24,14 @@ body { font-size: 17px; }
 .knowledge-entry .transclude .transclude-src { display: none; }
 .page article table { font-size: .94rem; }
 .page article th { text-align: left; }
+@media (max-width: 379px) {
+  .page #quartz-body .sidebar.left { flex-wrap: wrap; row-gap: .65rem; }
+  .page .sidebar.left .page-title { font-size: 1.25rem; }
+  .page .sidebar.left .flex-component { flex-basis: 100%; order: 5; }
+}
+@media all and ($mobile) {
+  .sidebar.left .explorer.collapsed > .explorer-content { display: none; }
+}
 @media (max-width: 800px) {
   .article-title { font-size: 2rem; }
   .page article h2 { font-size: 1.35rem; }
@@ -42,3 +50,29 @@ footer { margin-top: 3rem; }
 .request-history[open] > summary { margin-bottom: 1rem; }
 .page article > blockquote:first-of-type { font-size: .95rem; }
 footer ul { flex-wrap: wrap; gap: 1rem; }
+.page article :is(.subject-index, .subject-entries) {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0;
+  border-top: 1px solid var(--lightgray);
+  li { margin: 0; padding: .85rem 0; border-bottom: 1px solid var(--lightgray); }
+  strong a.internal { background: transparent; padding: 0; text-underline-offset: .2rem; }
+  strong a.internal:hover { text-decoration: underline; }
+}
+.page article .subject-index {
+  li { position: relative; color: var(--darkgray); font-size: .95rem; }
+  strong { font: 600 1.3rem/1.4 var(--headerFont); margin-right: .25rem; }
+  strong a::after { content: ""; position: absolute; inset: 0; }
+}
+.page article .subject-entries li { max-width: 70ch; }
+
+.campaign-links { display:flex; gap: 8px 18px; flex-wrap:wrap; padding-block: 10px; border-block: 1px solid currentColor; font: bold 15px Futura, "Century Gothic", sans-serif; }
+@font-face{font-family:Hardcover;src:local("FuturaBT-Book"),local("Futura Book")}
+@font-face{font-family:Hardcover;src:local("Futura-Bold"),local("Futura Bold");font-weight:700}
+body{--bodyFont:Hardcover,Futura,"Century Gothic","Trebuchet MS",sans-serif;--headerFont:var(--bodyFont)}
+:root:not([saved-theme="dark"]) body{--light:#fffefa;--dark:#151514;--darkgray:#151514;--secondary:#193355}
+.page .article-title{font-weight:700;text-transform:uppercase;letter-spacing:-.035em}
+.page article h2{font-size:1.2rem;text-transform:uppercase;letter-spacing:.015em}
+.page article p,.page article li{font-size:1.125rem;line-height:1.4}
+.page .campaign-links{font:700 14px var(--headerFont);text-transform:uppercase}
+

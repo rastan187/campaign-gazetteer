@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
-async function render() {
+async function render(path="/") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
 
   return worker.fetch(
-    new Request("http://localhost/", {
+    new Request("http://localhost"+path, {
       headers: { accept: "text/html" },
     }),
     {
@@ -28,14 +28,16 @@ test("server-renders the campaign atlas", async () => {
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
-  const html = await response.text();
-  assert.match(html, /<title>Campaign Gazetteer<\/title>/i);
+  const home = await response.text();
+  assert.match(home, /<title>Campaign Gazetteer<\/title>/i);
+  assert.doesNotMatch(home,/data-pin-do="embedBoard"/);
+  const html = await (await render("/realms/")).text();
   assert.match(html, /Xiiom/);
   assert.match(html, /Kumoi, the Land of the Giants/);
   assert.match(html, /Great Namarath, the Sidonic Court/);
   assert.match(html, /Endulia/);
   assert.match(html, /The Serevan Remnant/);
-  assert.match(html, /Campaign Primer/);
+  assert.match(html, /campaign-primer\/#the-chasm-of-man/);
   assert.equal(html.match(/Hide moodboard/g)?.length, 5);
   assert.match(html, /https:\/\/www\.pinterest\.com\/miguelalopez\/xiiom\//);
   assert.match(html, /https:\/\/www\.pinterest\.com\/miguelalopez\/serevan-remnant\//);

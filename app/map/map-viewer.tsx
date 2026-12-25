@@ -12,6 +12,7 @@ import {
   type WheelEvent as ReactWheelEvent,
 } from "react";
 import styles from "./map.module.css";
+import { landmarks, reportedAreas } from "./landmarks";
 import { readMapSelection, mapSelectionHash, selectionForHex, hexPosition, hexBounds } from "./map-selection";
 import { mapDetails, type WikiRecord, type WikiRequest } from "./map-details";
 
@@ -96,6 +97,9 @@ export function MapViewer({ map }: { map: PlayerMap }) {
   }, []);
   const [view, setView] = useState<ViewTransform>({ x: 0, y: 0, scale: 0.3 });
   const [query, setQuery] = useState("");
+  const [pins,setPins] = useState(true);
+  const groups = useMemo(()=>landmarks(map.cells,wikiRecords,view.scale),[map.cells,wikiRecords,view.scale]);
+  const areas = useMemo(()=>reportedAreas(map.cells,wikiRecords),[map.cells,wikiRecords]);
   const [detailsOpen, setDetailsOpen] = useState(true);
   const [linkStatus, setLinkStatus] = useState("");
   const [tileError, setTileError] = useState(false);
@@ -356,6 +360,7 @@ export function MapViewer({ map }: { map: PlayerMap }) {
             onPointerDown={(event) => event.stopPropagation()}
           >
             <div className={styles.controlGroup} role="group" aria-label="Map zoom">
+            <button type="button" aria-label="Show map markers" aria-pressed={pins} onClick={()=>setPins(!pins)}>Pins {pins?"on":"off"}</button>
             <button type="button" onClick={() => zoomBy(1.25)} aria-label="Zoom in">
               +
             </button>
@@ -412,11 +417,6 @@ export function MapViewer({ map }: { map: PlayerMap }) {
                       }}
                     />
                   ))}
-                  {cell.title ? (
-                    <span className={styles.poiLabel} aria-hidden="true">
-                      {cell.title}
-                    </span>
-                  ) : null}
                   <button
                     type="button"
                     className={`${styles.hexButton} ${isSelected ? styles.selectedHex : ""}`}
@@ -440,6 +440,42 @@ export function MapViewer({ map }: { map: PlayerMap }) {
               })}
             </svg>
           </div>
+          {pins && <svg width="100%" height="100%" className={styles.highlightOverlay} aria-hidden="true">
+            <g transform={`translate(${view.x} ${view.y}) scale(${view.scale})`}>
+              {areas.map(a=>(primaryEntry?.href!==a.record.href || outlinesVisible) &&
+                <g key={a.record.href}>
+                  <path d={a.fill} fill="#ffcf60" fillOpacity=".3"/>
+                  <path d={a.outline} stroke="#372b19" strokeWidth="3" fill="none" vectorEffect="non-scaling-stroke"/>
+                  <path d={a.outline} className={styles.reportOutline} vectorEffect="non-scaling-stroke"/>
+                </g>)}
+            </g>
+          </svg>}
+          {pins && areas.map(({record,left,top})=>
+            <button key={record.href} data-map-control data-area="true" className={styles.areaLabel}
+              aria-label={"Reported area · "+record.title} style={{left:view.x+left*view.scale,top:view.y+top*view.scale}}
+              onClick={()=>{
+                setSelectedCell(null);setActiveEntryHref(record.href);setDetailsOpen(true);setOutlinesVisible(true);
+                fitArea(record.hexes);
+                const hash=mapSelectionHash(record.href,null);
+                if(location.hash!==hash)history.pushState(null,"",hash);
+              }}>{record.title}</button>)}
+          {pins && groups.map(g=>{
+            const cell=g.cells[0], records=[...g.records], record=records[0];
+            const symbol=g.names.size>1 ? g.names.size : record?.category==="rumor"?"?":record?.category==="request"?"!":record?.status?"◆":"■";
+            const text=[...g.names].join(" / ");
+            return <button key={cell.coordinate} data-map-control className={styles.pin}
+              style={{left:view.x+g.x,top:view.y+g.y}} title={text}
+              aria-label={(g.cells.length>1?"Zoom to ":"Inspect ")+text+" · "+g.cells.map(c=>c.coordinate).join(", ")}
+              onClick={()=>{
+                if(g.cells.length>1 && g.names.size>1) fitArea(g.cells.map(c=>c.coordinate));
+                else if(records.length===1 && (!cell.title||cell.title===record.title)){
+                  setSelectedCell(null);setActiveEntryHref(record.href);setDetailsOpen(true);setOutlinesVisible(true);
+                  fitArea(record.hexes);
+                  const hash=mapSelectionHash(record.href,null);
+                  if(location.hash!==hash)history.pushState(null,"",hash);
+                }else selectCell(cell,true,true);
+              }}>{symbol}{g.label&&<span>{g.label}</span>}</button>
+          })}
         </div>
 
         <aside className={`${styles.details} ${!detailsOpen ? styles.detailsCollapsed : ""}`}>
@@ -476,7 +512,9 @@ export function MapViewer({ map }: { map: PlayerMap }) {
             </>
           ) : !primaryEntry ? (
             <>
-              <h2>Select a hex</h2>
+              <h2>Map key</h2>
+              <p>■ Place · ? Rumor · ! Request · ◆ Discovery</p>
+              <p>Dashed outlines show reported areas. Choose a name to inspect the whole area or a number to see grouped entries.</p>
               <p>Tap a hex to read what the party knows about it.</p>
             </>
           ) : null}

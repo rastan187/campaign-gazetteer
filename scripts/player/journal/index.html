@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Party Knowledge · Campaign Gazetteer</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./entries.js"></script><script defer src="./journal.js"></script>
+</head>
+<body>
+<div class="sheet">
+<header>
+<a href="../">Campaign Gazetteer</a>
+<nav aria-label="Reference"><a href="../journal/">Party Knowledge</a><a href="../map/">Map</a><a href="../calendar/">Calendar</a><a href="../realms/">The Five Realms</a><a href="../wiki/">Encyclopedia</a><a href="../house-rules/">Rules</a></nav>
+</header>
+<main>
+<div class="title">
+<h1>Party Knowledge</h1>
+<div class="art" aria-label="Space reserved for an illustration"><span>Illustration</span></div>
+</div>
+<div class="controls">
+<div class="bar">
+<nav id="sections" aria-label="Filter by category"></nav>
+<div class="tools">
+<label class="search"><input type="search" id="q" placeholder="Search" aria-label="Search accounts"></label>
+<button type="button" id="toggle" aria-controls="filters" aria-expanded="false">Filter</button>
+</div>
+</div>
+<div id="filters" hidden>
+<label>Location<select id="place"><option value="">All locations</option></select></label>
+<label>Source<select id="source"><option value="">All sources</option></select></label>
+<label>Order<select id="sort"><option value="curated">As printed</option><option value="name">Title A–Z</option><option value="place">Location</option></select></label>
+<label><input type="checkbox" id="mapped"> With map links</label>
+<button class="reset">Clear filters</button>
+</div>
+<div class="status"><span role="status" id="range"></span><button hidden id="clear" class="reset">Reset</button>
+<nav id="layouts" aria-label="Reading layout"><button data-layout="text">Text</button><button data-layout="index">Index</button></nav>
+</div></div>
+<div id="content"></div>
+</main>
+<footer><a href="../wiki/party-knowledge/">Original wiki</a><a href="#">Back to top</a></footer>
+</div>
+<dialog aria-labelledby="detailtitle"><form method="dialog"><button autofocus aria-label="Close">Close ×</button></form><div id="detail"></div></dialog>
+</body></html>

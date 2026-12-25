@@ -1,12 +1,13 @@
 ---
 title: Campaign Reference
 publish: true
+collection: reference
 ---
 
-- [[Party Knowledge/index|Party Knowledge]] — active rumors, requests, and other information known to the party.
-- [[Settlements/index|Settlements]] — places, people, factions, and services.
-- [[Settlements/chasm-base-camp|Chasm Base Camp]] — the camp's current contacts and requests.
+- **[[Party Knowledge/index|Party Knowledge]]** · 18 active
+- **[[People/index|People]]** · 15
+- **[[Settlements/index|Places]]** · 3
 
-[Region I Map](/campaign-gazetteer/map/) · [Gazetteer](/campaign-gazetteer/) · [House Rules](/campaign-gazetteer/house-rules/)
+[Region I Map](/campaign-gazetteer/map/) · [Primer](/campaign-gazetteer/campaign-primer/) · [House Rules](/campaign-gazetteer/house-rules/) · [Gazetteer](/campaign-gazetteer/)
 
-[[how-to-edit|Editing this reference]]
+[[how-to-edit|Using the reference]]

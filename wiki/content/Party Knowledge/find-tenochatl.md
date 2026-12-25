@@ -1,10 +1,10 @@
 ---
-title: Locate Tenochatl
 publish: true
+title: Locate Tenochatl
 kind: knowledge
-category: request
 summary: Ixa seeks her former master Tenochatl. Old Beak will guide the party in
   exchange for dragonfly wings and meals.
+category: request
 status: resolved
 resolution: Tenochatl has been found and brought to camp.
 people:
@@ -17,7 +17,6 @@ places:
 > **Status: Resolved**
 
 > **Outcome:** Tenochatl has been found and brought to camp.
-
 
 [[People/ixa|Ixa]], a scholar representing the College of Star Counters, wants help locating her former master [[People/tenochatl|Tenochatl]]. He was driven out of the College before the Chasm's discovery.
 

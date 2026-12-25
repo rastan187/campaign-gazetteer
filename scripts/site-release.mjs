@@ -70,7 +70,7 @@ export async function makeCandidate({ root, releaseRoot, remote = "origin", bran
     if (configured.code === 0) await git(checkout, ["config", field, configured.output.trim()]);
   }
   const files = new Set();
-  const sourceFor = (file) => snapshotRoot && (file === "wiki/content" || file.startsWith("wiki/content/") || file === "wiki/map-links.json") ? snapshotRoot : root;
+  const sourceFor = (file) => snapshotRoot && (file === "wiki/content" || file.startsWith("wiki/content/") || file === "wiki/map-links.json" || file === "wiki/calendar.json") ? snapshotRoot : root;
   for (const choice of [...new Set(paths.map(publicPath))]) {
     for (const file of await walk(sourceFor(choice), choice)) files.add(file);
     const oldFiles = lines((await git(root, ["ls-tree", "-r", "--name-only", "-z", localBase, "--", choice])).output);

@@ -2,6 +2,7 @@ import {readFile, readdir, lstat} from 'node:fs/promises';
 import path from 'node:path';
 import {unified} from 'unified';
 import remarkParse from 'remark-parse';
+import {directories} from './wiki-collections.mjs';
 
 const processor = unified().use(remarkParse);
 const parse = text => processor.parse(text);
@@ -115,17 +116,32 @@ export async function sectionNotes(publication,yaml,slugify) {
     if(identities.has(sitePath))throw new Error(`Duplicate section page identity: ${sitePath}`);
     identities.add(sitePath);
     if(data.site_publish!==true||data.site_draft===true||data.draft===true)continue;
-    if(!['person','settlement','knowledge'].includes(data.site_kind))throw new Error(`Set site_kind on ${sitePath}`);
+    if(!directories.some(group=>group.kinds.includes(data.site_kind)))throw new Error(`Set site_kind on ${sitePath}`);
+    if(data.site_kind==='knowledge' && data.category!=null && !['rumor','request','knowledge'].includes(data.category))throw new Error(`Choose rumor, request or knowledge on ${sitePath}`);
+    if(data.site_location!=null && !['known','approximate'].includes(data.site_location))throw new Error(`Choose known or approximate on ${sitePath}`);
     if(typeof data.site_title!=='string'||!data.site_title.trim())throw new Error(`Set a public site_title on ${sitePath}`);
     const safe={publish:true,title:data.site_title,kind:data.site_kind};
     for(const [raw,key] of [['site_summary','summary'],['site_map','map'],['site_hexes','hexes'],['site_location','location'],['site_aliases','aliases']])if(data[raw]!=null)safe[key]=data[raw];
     if(safe.kind==='knowledge')for(const key of ['category','status','resolution','people','places'])if(data[key]!=null)safe[key]=data[key];
-    const file=reverse.get(sitePath)??sitePath+'.md';
+    // Keep new entries in the existing Quartz folders on case-sensitive hosts.
+    const folder=directories.find(group=>sitePath.startsWith(group.folder.toLowerCase().replaceAll(' ','-')+'/'))?.folder;
+    const file=reverse.get(sitePath)??(folder?folder+sitePath.slice(sitePath.indexOf('/')):sitePath)+'.md';
     if(slugify(file)!==sitePath)throw new Error(`Retired source changes the public URL: ${sitePath}`);
     if(data.site_source_aliases!=null&&(!Array.isArray(data.site_source_aliases)||data.site_source_aliases.some(value=>typeof value!=='string')))throw new Error('site_source_aliases must be a list of former source paths');
     let publicBody;
     try {publicBody=extractPlayerKnowledge(body);}catch(error){throw new Error(`${sitePath}: ${error.message}`);}
-    notes.push({file,data:safe,body:publicBody,slug:sitePath,canonical:true,
+    if(!publicBody.trim())throw new Error(`Write the Player Knowledge section on ${sitePath} before publishing`);
+    // Session dates are private. Only the relative order goes to the overview.
+    const session=safe.kind==='knowledge' ? data.site_session : null;
+    if(session!=null && (typeof session!=='string'||!/^\d{4}-\d\d-\d\d$/.test(session)||!Number.isFinite(Date.parse(session))||new Date(session).toISOString().slice(0,10)!==session))
+      throw new Error(`Use YYYY-MM-DD for site_session on ${sitePath}`);
+    let dueDay;
+    if(safe.category==='request' && data.site_due!=null){
+      const due=/^(1[0-3]|[1-9])\/([1-9]|1\d|2[0-8])$/.exec(String(data.site_due));
+      if(!due)throw new Error(`Use Turn/day for site_due on ${sitePath}`);
+      dueDay=(Number(due[1])-1)*28+Number(due[2]);
+    }
+    notes.push({file,data:safe,body:publicBody,slug:sitePath,canonical:true,session,dueDay,
       authoringPaths:[path.relative(vault,absolute).replaceAll('\\','/').replace(/\.md$/i,''),...data.site_source_aliases??[]],
       sourceDirectory:path.dirname(absolute),vault});
   }

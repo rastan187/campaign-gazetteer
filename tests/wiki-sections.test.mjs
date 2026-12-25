@@ -26,6 +26,22 @@ async function fixture(t) {
   const read=file=>readFile(path.join(destination,file),'utf8');
   return {directory,vault,source,destination,publication,put,canonical,run,read};
 }
+test('the overview gets relative recency and valid request deadlines without private session dates',async t=>{
+  const f=await fixture(t);
+  const put=(name,extra)=>f.put('NPCs/'+name+'.md',f.canonical('Public.',{
+    site_kind:'knowledge',site_title:name,site_path:'party-knowledge/'+name,category:'knowledge',...extra
+  }));
+  await put('older',{site_session:'2026-11-18'});
+  await put('newer',{site_session:'2026-12-01'});
+  await put('job',{category:'request',site_due:'5/24'});
+  const {records}=await f.run();
+  const record=name=>records.find(r=>r.title===name);
+  assert.ok(record('newer').recency>record('older').recency);
+  assert.equal(record('job').dueDay,136);
+  assert.doesNotMatch(JSON.stringify(records)+await f.read('Party Knowledge/newer.md'),/2026-|site_session/);
+  await put('job',{category:'request',site_due:'5/29'});
+  await assert.rejects(f.run(),/site_due/);
+});
 test('section extraction honors Markdown structure, strips hidden comments and retains only the public heading subtree',()=>{
   const text='PRIVATE\n```md\n## Player Knowledge\nFAKE\n```\n\n## Player Knowledge\nPublic. %% HIDDEN %%\n<!-- PRIVATE_COMMENT -->\n### Services\nDogs.\n#### Details\nPublic detail.\n```md\n## GM Notes\nPublic code example.\n```\n\n## GM Notes\nSECRET';
   const selected=extractPlayerKnowledge(text);
@@ -62,7 +78,8 @@ test('public note embeds and attachments resolve while unused assets, private se
   await f.put('NPCs/Test.md',f.canonical('![[NPCs/Other#Services]]\n\n![[../attachments/photo.png]]'));
   await f.put('attachments/photo.png','PUBLIC_IMAGE');await f.put('attachments/unused.png','PRIVATE_IMAGE');
   const result=await f.run();assert.equal(result.assetCount,1);assert.equal((await readdir(path.join(f.destination,'assets'))).length,1);
-  assert.match(await f.read('People/test.md'),/!\[\[people\/other#Services\]\]/);
+  assert.match(await f.read('People/test.md'),/!\[\[People\/other#Services\]\]/);
+  assert.ok(result.records.some(entry=>entry.href==='/wiki/people/other'));
   assert.doesNotMatch(await f.read('People/test.md'),/attachments\/photo|PRIVATE/);
   const firstImage=(await readdir(path.join(f.destination,'assets')))[0];
   await f.put('attachments/photo.png','UPDATED_PUBLIC_IMAGE');await f.run();
@@ -79,4 +96,29 @@ test('unpublishing a canonical note never resurrects its retired duplicate; syml
   const result=await f.run();assert.equal(result.noteCount,1);assert.deepEqual(await readdir(f.destination),['index.md']);
   const link=path.join(f.vault,'Linked');await symlink(path.join(f.vault,'NPCs'),link,process.platform==='win32'?'junction':'dir');
   f.publication.roots=['Linked'];await assert.rejects(f.run(),/symlink/);
+});
+
+test('shared directories list only opted-in subjects and preserve private coordinates and drafts',async t=>{
+  const f=await fixture(t);
+  f.publication.navigationFiles=['index.md','Party Knowledge/index.md'];
+  await f.put('Campaign Site/index.md','---\npublish: true\ncollection: reference\n---\n<!-- campaign:entries -->');
+  await f.put('Campaign Site/Party Knowledge/index.md','---\npublish: true\ncollection: knowledge\n---\n<!-- campaign:entries -->');
+  await f.put('Campaign Site/Legacy.md','---\npublish: true\n---\nPRIVATE_LEGACY');
+  const site={site_path:'places/quarry',site_kind:'place',site_title:'Quarry',hex:'0101'};
+  await f.put('NPCs/Quarry.md',f.canonical('A public quarry.',site));
+  await f.put('NPCs/Hidden.md',f.canonical('PRIVATE_SITE',{...site,site_path:'places/hidden',site_title:'Hidden',site_publish:false}));
+  await f.put('NPCs/Report.md',f.canonical('A report.',{site_path:'party-knowledge/report',site_kind:'knowledge',site_title:'Lights',category:'rumor',site_map:'region-i',site_location:'approximate',site_hexes:['0101','0201'],places:['[[NPCs/Quarry]]']}));
+  for(const kind of ['faction','world','item']){
+    await f.put('NPCs/'+kind+'.md',f.canonical('Public.',{site_path:kind+'-entry',site_kind:kind,site_title:'Example '+kind}));
+  }
+  const result=await f.run(), home=await f.read('index.md');
+  for(const label of ['People','Places','Party Knowledge','Factions','Items','World'])assert.ok(home.includes('|'+label+']]'));
+  assert.match(await f.read('Settlements/index.md'),/Quarry/);
+  assert.match(await f.read('places/quarry.md'),/Related knowledge[\s\S]*Lights/);
+  assert.deepEqual(result.records.find(r=>r.title==='Quarry').hexes,[]);
+  assert.deepEqual(result.records.find(r=>r.title==='Lights').hexes,['0101','0201']);
+  assert.doesNotMatch(JSON.stringify(result.records),/Hidden|Legacy|SECRET|PRIVATE/);
+  assert.doesNotMatch(await f.read('Settlements/index.md'),/Hidden|0101|SECRET|PRIVATE/);
+  await f.put('NPCs/Quarry.md',f.canonical('A public quarry.',{...site,site_location:'probably'}));
+  await assert.rejects(f.run(),/known or approximate/);
 });

@@ -1,22 +1,26 @@
 ---
-title: A prison beneath the river hills
 publish: true
+title: A prison beneath the river hills
 kind: knowledge
-category: rumor
 summary: Chucha recalls a prison for sorcerers beneath the river hills and
   remembers its broad location.
-status: active
 map: region-i
-location: approximate
 hexes:
+  - "1417"
   - "1418"
   - "1518"
   - "1519"
+  - "1619"
+  - "1620"
+location: approximate
+category: rumor
+status: active
+people:
+  - People/chucha
 ---
 [Show reported area on map](/campaign-gazetteer/map/#entry=party-knowledge%2Fprison-beneath-the-hills)
 
 > **Status: Active**
-
 
 ## Rumor
 
@@ -31,3 +35,8 @@ Chucha, an old lady from the mountain clans, claims that they used to shut sorce
 Chucha has indicated a broad area. The highlighted hexes represent the area to investigate, rather than a confirmed entrance.
 
 [[Party Knowledge/index|All Party Knowledge]]
+
+
+## Related people and places
+
+[[People/chucha|Chucha]]

@@ -26,7 +26,9 @@ export function prepareKnowledge(notes, resolveNote) {
         const target = value.replace(/^\[\[([\s\S]*)\]\]$/, "$1").split("|")[0];
         if (target.includes("#")) throw new Error(`Use a whole-note association in ${note.file}`);
         const related = resolveNote(target, note);
-        if (!related || related.data.kind !== kind) throw new Error(`Expected a public ${kind} in ${field} of ${note.file}`);
+        if (!related || (related.data.kind !== kind && !(field === "places" && related.data.kind === "place"))) {
+          throw new Error(`Expected a public ${kind === "settlement" ? "settlement or other place" : kind} in ${field} of ${note.file}`);
+        }
         if (!note.associations.includes(related)) note.associations.push(related);
       }
     }

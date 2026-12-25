@@ -5,6 +5,9 @@ kind: person
 ---
 Black Reed Detachment Commander at [[Settlements/chasm-base-camp|Chasm Base Camp]].
 
-## Outstanding requests
+## Past requests
 
-- [[Party Knowledge/runoff-channel|Scout and clear the runoff channel]] — **Active**: Odo Falk wants help scouting and clearing the runoff channel outside Base Camp.
+- [[Party Knowledge/runoff-channel|Scout and clear the runoff channel]] — **Resolved**: The party dealt with all three muster engines at the Cut and collected 500 gp and a favor from the Black Reeds.
+
+
+[[People/index|People]]

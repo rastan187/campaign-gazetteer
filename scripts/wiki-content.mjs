@@ -1,6 +1,6 @@
 import { readdir, readFile, mkdir, writeFile, copyFile, rename, rm, lstat } from "node:fs/promises";
 import path from "node:path";
-import { knowledgeCollection } from "./wiki-collections.mjs";
+import { addDirectories, knowledgeCollection } from "./wiki-collections.mjs";
 import { prepareKnowledge, decorateKnowledge, relatedSections, inlineRequests, requestRecord } from "./wiki-requests.mjs";
 import { sectionNotes, checkedPath, headingInPublic, pathKey } from "./wiki-sections.mjs";
 import { createHash } from "node:crypto";
@@ -54,12 +54,14 @@ export async function importWiki({ source, destination, yaml, validHexes, slugif
   const notes = [...selected.notes];
   for (const file of files.filter((f) => /\.md$/i.test(f))) {
     if (Object.hasOwn(selected.retired,file)) continue;
+    if (publication?.navigationFiles && !publication.navigationFiles.includes(file)) continue;
     const parsed = frontmatter(await readFile(path.join(source, file), "utf8"), yaml);
     if (parsed.data.publish !== true || parsed.data.draft === true) continue;
     if (parsed.data.password || parsed.data.encrypted) throw new Error(`Keep private/encrypted notes outside the public collection: ${file}`);
     notes.push({ file, ...parsed, slug: slugify(file) });
   }
   if (!notes.some((n) => n.file === "index.md")) throw new Error("The publishing folder needs index.md with publish: true.");
+  addDirectories(notes, slugify);
   const byName = new Map();
   const byPath = new Map(notes.map((n) => [key(n.file.replace(/\.md$/i, "")), n]));
   const canonicalPaths = new Map();
@@ -121,6 +123,7 @@ export async function importWiki({ source, destination, yaml, validHexes, slugif
     throw new Error(`Unresolved or unpublished link in ${note.file}: ${raw}. Select a public target or remove the link.`);
   }
   const records = [];
+  const sessions = [...new Set(notes.map(n=>n.session).filter(Boolean))].sort();
   const resolveNote = (target, note) => resolveTarget(target, note).entry;
   const embedGraph=new Map();
   for(const note of notes) {
@@ -149,7 +152,7 @@ export async function importWiki({ source, destination, yaml, validHexes, slugif
   }
   for (const note of notes) {
     decorateKnowledge(note);
-    if (!["person", "settlement"].includes(note.data.kind)) continue;
+    if (!["person", "settlement", "place"].includes(note.data.kind)) continue;
     note.body = note.body.replace(/<!-- campaign:requests ([^>]+) -->/g, (_, target) => {
       const person = resolveNote(target.trim(), note);
       if (!person || person.data.kind !== "person") throw new Error(`Expected a public person in request directory of ${note.file}`);
@@ -197,6 +200,9 @@ export async function importWiki({ source, destination, yaml, validHexes, slugif
     }
     records.push({ title: note.data.title ?? path.posix.basename(note.file, ".md"), href: `/wiki/${note.slug === "index" ? "" : note.slug}`, summary: note.lifecycle?.summary ?? note.data.summary ?? "", map: note.data.map ?? null, location: note.data.location ?? "known", hexes,
       ...(note.lifecycle ? { ...note.lifecycle } : {}),
+      ...(note.lifecycle ? {category: note.data.category} : {}),
+      ...(note.lifecycle && note.session ? {recency:sessions.indexOf(note.session)+1} : {}),
+      ...(note.lifecycle?.status==="active" && note.dueDay ? {dueDay:note.dueDay} : {}),
       requests: (note.relatedKnowledge ?? []).filter((entry) => entry.data.category === "request").map(requestRecord) });
   }
   // Resolve every selected asset before touching the previous snapshot.

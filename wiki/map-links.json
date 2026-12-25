@@ -1,187 +1,6 @@
 {
   "records": [
     {
-      "title": "Odo Falk",
-      "href": "/wiki/people/odo-falk",
-      "summary": "",
-      "map": null,
-      "location": "known",
-      "hexes": [],
-      "requests": [
-        {
-          "title": "Scout and clear the runoff channel",
-          "href": "/wiki/party-knowledge/runoff-channel",
-          "status": "active",
-          "statusLabel": "Active",
-          "resolution": "",
-          "summary": "Odo Falk wants help scouting and clearing the runoff channel outside Base Camp."
-        }
-      ]
-    },
-    {
-      "title": "Chasm Base Camp",
-      "href": "/wiki/settlements/chasm-base-camp",
-      "summary": "Base Camp contacts include Odo Falk of the Black Reed Detachment, scholar Ixa, Xochiya, Tletl, Teyacapan, Old Beak, and kennel master Delfido. Delfido has dogs for sale.",
-      "map": "region-i",
-      "location": "known",
-      "hexes": [
-        "2217"
-      ],
-      "requests": [
-        {
-          "title": "Elmar at Kiln Hollow",
-          "href": "/wiki/party-knowledge/elmar-at-kiln-hollow",
-          "status": "active",
-          "statusLabel": "Active",
-          "resolution": "",
-          "summary": "Xochiya wants news of her son Elmar, believed to be with the quarrymen experimenting with corkscrew resin in Kiln Hollow."
-        },
-        {
-          "title": "Locate Tenochatl",
-          "href": "/wiki/party-knowledge/find-tenochatl",
-          "status": "resolved",
-          "statusLabel": "Resolved",
-          "resolution": "Tenochatl has been found and brought to camp.",
-          "summary": "Tenochatl has been found and brought to camp."
-        },
-        {
-          "title": "Scout and clear the runoff channel",
-          "href": "/wiki/party-knowledge/runoff-channel",
-          "status": "active",
-          "statusLabel": "Active",
-          "resolution": "",
-          "summary": "Odo Falk wants help scouting and clearing the runoff channel outside Base Camp."
-        }
-      ]
-    },
-    {
-      "title": "Scout and clear the runoff channel",
-      "href": "/wiki/party-knowledge/runoff-channel",
-      "summary": "Odo Falk wants help scouting and clearing the runoff channel outside Base Camp.",
-      "map": null,
-      "location": "known",
-      "hexes": [],
-      "status": "active",
-      "statusLabel": "Active",
-      "resolution": "",
-      "requests": []
-    },
-    {
-      "title": "Editing this reference",
-      "href": "/wiki/how-to-edit",
-      "summary": "",
-      "map": null,
-      "location": "known",
-      "hexes": [],
-      "requests": []
-    },
-    {
-      "title": "Campaign Reference",
-      "href": "/wiki/",
-      "summary": "",
-      "map": null,
-      "location": "known",
-      "hexes": [],
-      "requests": []
-    },
-    {
-      "title": "The Blue Mule and its pay chest",
-      "href": "/wiki/party-knowledge/blue-mule-pay-chest",
-      "summary": "The Blue Mule vanished after the earthquake carrying a mercenary pay chest. Swajmi reports barge wreckage near the Cut.",
-      "map": null,
-      "location": "known",
-      "hexes": [],
-      "status": "active",
-      "statusLabel": "Active",
-      "resolution": "",
-      "requests": []
-    },
-    {
-      "title": "A dog man on the old trails",
-      "href": "/wiki/party-knowledge/dog-man-on-the-old-trails",
-      "summary": "Tletl says he met a friendly dog man and followed him along the old trails past Three Cairns.",
-      "map": null,
-      "location": "known",
-      "hexes": [],
-      "status": "active",
-      "statusLabel": "Active",
-      "resolution": "",
-      "requests": []
-    },
-    {
-      "title": "Elmar at Kiln Hollow",
-      "href": "/wiki/party-knowledge/elmar-at-kiln-hollow",
-      "summary": "Xochiya wants news of her son Elmar, believed to be with the quarrymen experimenting with corkscrew resin in Kiln Hollow.",
-      "map": null,
-      "location": "known",
-      "hexes": [],
-      "status": "active",
-      "statusLabel": "Active",
-      "resolution": "",
-      "requests": []
-    },
-    {
-      "title": "Locate Tenochatl",
-      "href": "/wiki/party-knowledge/find-tenochatl",
-      "summary": "Tenochatl has been found and brought to camp.",
-      "map": null,
-      "location": "known",
-      "hexes": [],
-      "status": "resolved",
-      "statusLabel": "Resolved",
-      "resolution": "Tenochatl has been found and brought to camp.",
-      "requests": []
-    },
-    {
-      "title": "A headless figure at Nine-Mule Dump",
-      "href": "/wiki/party-knowledge/headless-obsidian-figure",
-      "summary": "Drell saw a headless obsidian figure at Nine-Mule Dump. It appeared to have turned while he was away.",
-      "map": null,
-      "location": "known",
-      "hexes": [],
-      "status": "active",
-      "statusLabel": "Active",
-      "resolution": "",
-      "requests": []
-    },
-    {
-      "title": "Party Knowledge",
-      "href": "/wiki/party-knowledge/index",
-      "summary": "",
-      "map": null,
-      "location": "known",
-      "hexes": [],
-      "requests": []
-    },
-    {
-      "title": "A lion man in the southern badlands",
-      "href": "/wiki/party-knowledge/lion-man-in-the-badlands",
-      "summary": "A scavenger says a mighty lion man saved him from malformed beasts in the southern badlands ravines.",
-      "map": null,
-      "location": "known",
-      "hexes": [],
-      "status": "active",
-      "statusLabel": "Active",
-      "resolution": "",
-      "requests": []
-    },
-    {
-      "title": "A prison beneath the river hills",
-      "href": "/wiki/party-knowledge/prison-beneath-the-hills",
-      "summary": "Chucha recalls a prison for sorcerers beneath the river hills and remembers its broad location.",
-      "map": "region-i",
-      "location": "approximate",
-      "hexes": [
-        "1418",
-        "1518",
-        "1519"
-      ],
-      "status": "active",
-      "statusLabel": "Active",
-      "resolution": "",
-      "requests": []
-    },
-    {
       "title": "Chucha",
       "href": "/wiki/people/chucha",
       "summary": "",
@@ -222,7 +41,7 @@
           "status": "active",
           "statusLabel": "Active",
           "resolution": "",
-          "summary": "Xochiya wants news of her son Elmar, believed to be with the quarrymen experimenting with corkscrew resin in Kiln Hollow."
+          "summary": "The party found Elmar alive at Kiln Hollow, his bones practically liquefied. Xochiya wants news of him."
         }
       ]
     },
@@ -245,6 +64,42 @@
       ]
     },
     {
+      "title": "Kusotaro",
+      "href": "/wiki/people/kusotaro",
+      "summary": "Kusotaro plans to start his own adventuring party with Olari.",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": []
+    },
+    {
+      "title": "Meyatl",
+      "href": "/wiki/people/meyatl",
+      "summary": "The scavenger matron at Kiln Hollow hired the party to clear Corkscrew Ravine.",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": []
+    },
+    {
+      "title": "Odo Falk",
+      "href": "/wiki/people/odo-falk",
+      "summary": "",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": [
+        {
+          "title": "Scout and clear the runoff channel",
+          "href": "/wiki/party-knowledge/runoff-channel",
+          "status": "resolved",
+          "statusLabel": "Resolved",
+          "resolution": "The party dealt with all three muster engines at the Cut and collected 500 gp and a favor from the Black Reeds.",
+          "summary": "The party dealt with all three muster engines at the Cut and collected 500 gp and a favor from the Black Reeds."
+        }
+      ]
+    },
+    {
       "title": "Old Beak",
       "href": "/wiki/people/old-beak",
       "summary": "",
@@ -261,6 +116,15 @@
           "summary": "Tenochatl has been found and brought to camp."
         }
       ]
+    },
+    {
+      "title": "Salako",
+      "href": "/wiki/people/salako",
+      "summary": "The famed trader who bought the Chasm doors and invited the party to Namarion.",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": []
     },
     {
       "title": "Swajmi",
@@ -321,12 +185,403 @@
           "status": "active",
           "statusLabel": "Active",
           "resolution": "",
-          "summary": "Xochiya wants news of her son Elmar, believed to be with the quarrymen experimenting with corkscrew resin in Kiln Hollow."
+          "summary": "The party found Elmar alive at Kiln Hollow, his bones practically liquefied. Xochiya wants news of him."
         }
       ]
     },
     {
-      "title": "Settlements",
+      "title": "The Litter",
+      "href": "/wiki/places/the-litter",
+      "summary": "The party broke up the gang shaking down the underground night market.",
+      "map": "region-i",
+      "location": "approximate",
+      "hexes": [],
+      "requests": []
+    },
+    {
+      "title": "Reed-and-Stone",
+      "href": "/wiki/settlements/reed-and-stone",
+      "summary": "The gang shaking down the Litter operated out of Cañitas.",
+      "map": "region-i",
+      "location": "known",
+      "hexes": [
+        "2012"
+      ],
+      "requests": []
+    },
+    {
+      "title": "Chasm Base Camp",
+      "href": "/wiki/settlements/chasm-base-camp",
+      "summary": "Base Camp contacts include Odo Falk of the Black Reed Detachment, scholar Ixa, Xochiya, Tletl, Teyacapan, Old Beak, and kennel master Delfido. Delfido has dogs for sale.",
+      "map": "region-i",
+      "location": "known",
+      "hexes": [
+        "2217"
+      ],
+      "requests": [
+        {
+          "title": "Elmar at Kiln Hollow",
+          "href": "/wiki/party-knowledge/elmar-at-kiln-hollow",
+          "status": "active",
+          "statusLabel": "Active",
+          "resolution": "",
+          "summary": "The party found Elmar alive at Kiln Hollow, his bones practically liquefied. Xochiya wants news of him."
+        },
+        {
+          "title": "Locate Tenochatl",
+          "href": "/wiki/party-knowledge/find-tenochatl",
+          "status": "resolved",
+          "statusLabel": "Resolved",
+          "resolution": "Tenochatl has been found and brought to camp.",
+          "summary": "Tenochatl has been found and brought to camp."
+        },
+        {
+          "title": "Scout and clear the runoff channel",
+          "href": "/wiki/party-knowledge/runoff-channel",
+          "status": "resolved",
+          "statusLabel": "Resolved",
+          "resolution": "The party dealt with all three muster engines at the Cut and collected 500 gp and a favor from the Black Reeds.",
+          "summary": "The party dealt with all three muster engines at the Cut and collected 500 gp and a favor from the Black Reeds."
+        }
+      ]
+    },
+    {
+      "title": "A dog man on the old trails",
+      "href": "/wiki/party-knowledge/dog-man-on-the-old-trails",
+      "summary": "Tletl says he met a friendly dog man and followed him along the old trails past Three Cairns.",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "category": "rumor",
+      "requests": []
+    },
+    {
+      "title": "A headless figure at Nine-Mule Dump",
+      "href": "/wiki/party-knowledge/headless-obsidian-figure",
+      "summary": "Drell saw a headless obsidian figure at Nine-Mule Dump. It appeared to have turned while he was away.",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "category": "rumor",
+      "requests": []
+    },
+    {
+      "title": "A lion man in the southern badlands",
+      "href": "/wiki/party-knowledge/lion-man-in-the-badlands",
+      "summary": "A scavenger says a mighty lion man saved him from malformed beasts in the southern badlands ravines.",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "category": "rumor",
+      "requests": []
+    },
+    {
+      "title": "A prison beneath the river hills",
+      "href": "/wiki/party-knowledge/prison-beneath-the-hills",
+      "summary": "Chucha recalls a prison for sorcerers beneath the river hills and remembers its broad location.",
+      "map": "region-i",
+      "location": "approximate",
+      "hexes": [
+        "1417",
+        "1418",
+        "1518",
+        "1519",
+        "1619",
+        "1620"
+      ],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "category": "rumor",
+      "requests": []
+    },
+    {
+      "title": "An invitation to the feast at Namarion",
+      "href": "/wiki/party-knowledge/an-invitation-to-the-feast-at-namarion",
+      "summary": "Salako has invited the party to a feast at Namarion on 5/1 to commemorate the Joining of the Four Waters.",
+      "map": "region-i",
+      "location": "known",
+      "hexes": [
+        "2007"
+      ],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "category": "knowledge",
+      "recency": 2,
+      "requests": []
+    },
+    {
+      "title": "Bodies on the riverbank east of Base Camp",
+      "href": "/wiki/party-knowledge/bodies-on-the-riverbank-east-of-base-camp",
+      "summary": "The mangled bodies of fishermen and river foragers were found east of Base Camp, ritually desecrated with strange figures.",
+      "map": "region-i",
+      "location": "approximate",
+      "hexes": [],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "category": "rumor",
+      "requests": []
+    },
+    {
+      "title": "Camessa and the Rats",
+      "href": "/wiki/party-knowledge/camessa-and-the-rats",
+      "summary": "Chiron overheard Pascual and two associates talking at the gang’s warehouse in Cañitas.",
+      "map": "region-i",
+      "location": "known",
+      "hexes": [
+        "2012"
+      ],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "category": "knowledge",
+      "recency": 6,
+      "requests": []
+    },
+    {
+      "title": "Dire tidings from Tomuq",
+      "href": "/wiki/party-knowledge/dire-tidings-from-tomuq",
+      "summary": "Dire tidings from Tomuq, a tiny hamlet in the river valley to the southwest!",
+      "map": "region-i",
+      "location": "known",
+      "hexes": [
+        "1523"
+      ],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "category": "rumor",
+      "requests": []
+    },
+    {
+      "title": "Old Beak’s legendary roc",
+      "href": "/wiki/party-knowledge/old-beaks-legendary-roc",
+      "summary": "Old Beak told the party about a legendary roc in the mountains.",
+      "map": "region-i",
+      "location": "approximate",
+      "hexes": [],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "category": "rumor",
+      "requests": []
+    },
+    {
+      "title": "Orra’s Bight and the Axial Reserve",
+      "href": "/wiki/party-knowledge/orras-bight-and-the-axial-reserve",
+      "summary": "Tenochatl told Cordwainer about a stretch of tidal woodland banished to the Axial Reserve.",
+      "map": "region-i",
+      "location": "approximate",
+      "hexes": [],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "category": "knowledge",
+      "recency": 4,
+      "requests": []
+    },
+    {
+      "title": "Stone Head forces on the mountain trail",
+      "href": "/wiki/party-knowledge/stone-head-forces-on-the-mountain-trail",
+      "summary": "Tenochatl reports seeing substantial Stone Head forces on a mountain trail near his old camp in the badlands.",
+      "map": "region-i",
+      "location": "known",
+      "hexes": [
+        "1921"
+      ],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "category": "rumor",
+      "requests": []
+    },
+    {
+      "title": "The Blue Mule and its pay chest",
+      "href": "/wiki/party-knowledge/blue-mule-pay-chest",
+      "summary": "The party found the wreck under the bridge at the Cut and recovered the cargo and the mercenary pay chest.",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "status": "resolved",
+      "statusLabel": "Resolved",
+      "resolution": "The party found the wreck under the bridge at the Cut and recovered the cargo and the mercenary pay chest.",
+      "category": "rumor",
+      "requests": []
+    },
+    {
+      "title": "The giant lizard in the Chasm",
+      "href": "/wiki/party-knowledge/the-giant-lizard-in-the-chasm",
+      "summary": "Several guards have had the same dream about a giant lizard in the Chasm.",
+      "map": "region-i",
+      "location": "approximate",
+      "hexes": [],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "category": "rumor",
+      "requests": []
+    },
+    {
+      "title": "The obsidian head",
+      "href": "/wiki/party-knowledge/the-obsidian-head",
+      "summary": "The party found a multifaceted obsidian head in Corkscrew Ravine.",
+      "map": "region-i",
+      "location": "approximate",
+      "hexes": [],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "category": "knowledge",
+      "recency": 5,
+      "requests": []
+    },
+    {
+      "title": "The pilgrims’ vision",
+      "href": "/wiki/party-knowledge/the-pilgrims-vision",
+      "summary": "Drell told Cordwainer about a vision he shared with the other pilgrims from Calenti.",
+      "map": "region-i",
+      "location": "approximate",
+      "hexes": [],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "category": "knowledge",
+      "recency": 4,
+      "requests": []
+    },
+    {
+      "title": "The pipe organ and the Old Xiiomite sheet music",
+      "href": "/wiki/party-knowledge/the-pipe-organ-and-the-old-xiiomite-sheet-music",
+      "summary": "The party found a pipe organ and sheet music in Old Xiiomite.",
+      "map": "region-i",
+      "location": "known",
+      "hexes": [
+        "2218"
+      ],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "category": "knowledge",
+      "recency": 1,
+      "requests": []
+    },
+    {
+      "title": "Two wyverns flying south",
+      "href": "/wiki/party-knowledge/two-wyverns-flying-south",
+      "summary": "The party spotted two wyverns over the badlands. One was wounded.",
+      "map": "region-i",
+      "location": "approximate",
+      "hexes": [],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "category": "knowledge",
+      "recency": 3,
+      "requests": []
+    },
+    {
+      "title": "A weird yellow frog at the Chasm forecamp",
+      "href": "/wiki/party-knowledge/a-weird-yellow-frog-in-camp",
+      "summary": "Guards saw a weird yellow frog rummaging through the Chasm forecamp.",
+      "map": "region-i",
+      "location": "known",
+      "hexes": [
+        "2218"
+      ],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "category": "rumor",
+      "requests": []
+    },
+    {
+      "title": "Elmar at Kiln Hollow",
+      "href": "/wiki/party-knowledge/elmar-at-kiln-hollow",
+      "summary": "The party found Elmar alive at Kiln Hollow, his bones practically liquefied. Xochiya wants news of him.",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "status": "active",
+      "statusLabel": "Active",
+      "resolution": "",
+      "category": "request",
+      "requests": []
+    },
+    {
+      "title": "Locate Tenochatl",
+      "href": "/wiki/party-knowledge/find-tenochatl",
+      "summary": "Tenochatl has been found and brought to camp.",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "status": "resolved",
+      "statusLabel": "Resolved",
+      "resolution": "Tenochatl has been found and brought to camp.",
+      "category": "request",
+      "requests": []
+    },
+    {
+      "title": "Scout and clear the runoff channel",
+      "href": "/wiki/party-knowledge/runoff-channel",
+      "summary": "The party dealt with all three muster engines at the Cut and collected 500 gp and a favor from the Black Reeds.",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "status": "resolved",
+      "statusLabel": "Resolved",
+      "resolution": "The party dealt with all three muster engines at the Cut and collected 500 gp and a favor from the Black Reeds.",
+      "category": "request",
+      "requests": []
+    },
+    {
+      "title": "Using the reference",
+      "href": "/wiki/how-to-edit",
+      "summary": "",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": []
+    },
+    {
+      "title": "Campaign Reference",
+      "href": "/wiki/",
+      "summary": "",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": []
+    },
+    {
+      "title": "Party Knowledge",
+      "href": "/wiki/party-knowledge/index",
+      "summary": "",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": []
+    },
+    {
+      "title": "People",
+      "href": "/wiki/people/index",
+      "summary": "",
+      "map": null,
+      "location": "known",
+      "hexes": [],
+      "requests": []
+    },
+    {
+      "title": "Places",
       "href": "/wiki/settlements/index",
       "summary": "",
       "map": null,

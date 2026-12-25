@@ -1,5 +1,5 @@
 export type WikiRequest = { title: string; href: string; summary: string; status: string; statusLabel: string; resolution?: string };
-export type WikiRecord = { title: string; href: string; summary: string; map: string | null; hexes: string[]; location?: string; statusLabel?: string; requests?: WikiRequest[] };
+export type WikiRecord = { title: string; href: string; summary: string; map: string | null; hexes: string[]; category?:string; status?:string; location?: string; statusLabel?: string; requests?: WikiRequest[] };
 
 // A location reached through a hex and through its wiki link is one entry.
 // Keep the information independent from whether its outline is visible.

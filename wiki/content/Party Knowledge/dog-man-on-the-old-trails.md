@@ -1,14 +1,15 @@
 ---
-title: A dog man on the old trails
 publish: true
+title: A dog man on the old trails
 kind: knowledge
-category: rumor
 summary: Tletl says he met a friendly dog man and followed him along the old
   trails past Three Cairns.
+category: rumor
 status: active
+people:
+  - People/tletl
 ---
 > **Status: Active**
-
 
 ## Rumor
 
@@ -19,3 +20,8 @@ The little shit Tletl swears he befriended a dog man. He was friendly but he tal
 [[People/tletl|Tletl]], at [[Settlements/chasm-base-camp|Chasm Base Camp]].
 
 [[Party Knowledge/index|All Party Knowledge]]
+
+
+## Related people and places
+
+[[People/tletl|Tletl]]

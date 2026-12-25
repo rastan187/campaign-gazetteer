@@ -1,22 +1,35 @@
 # Writing from normal campaign notes
 
-The section-only publisher is working locally with a **three-note pilot**.
-The remainder of the migration is still pending. Nothing has been deployed.
+Start at **Campaign Hub → Create a new entry** in Obsidian. The current
+campaign has one editable source per wiki subject. The 21 former Campaign
+Site notes are pointers. Five explicitly listed navigation and help files
+remain in Campaign Site. Their whole contents are public.
 
-## Where to edit during the pilot
+## Choose the subject
 
-| Content | Current authoritative note |
-| --- | --- |
-| Base Camp | The normal campaign hex note, **2217 Chasm Base Camp** |
-| Odo Falk | The normal campaign NPC note, **Odo Falk** |
-| Runoff-channel request | The normal campaign Requests note, **Scout and clear the runoff channel** |
-| Other people, knowledge entries and index/help pages | Their existing Campaign Site notes until migrated |
+| Hub and wiki | Campaign folder | Template suffix |
+| --- | --- | --- |
+| People | NPCs | person |
+| Places | Hexes for keyed sites, Places for unkeyed sites, Chasm of Man for existing keys | place or settlement |
+| Party Knowledge | Rumors & Hooks or Requests | rumor, knowledge or request |
+| Factions | Factions | faction |
+| Items | Items | item |
+| World | World or Deities | world |
 
-The three old Campaign Site entries are pointers/embeds. Follow their link to
-the maintained note. Don't recreate an editable copy inside those pointers.
-Campaign Tools option 5 now opens the normal campaign writing folder. The
-private **Campaign Requests** Base there lists all three camp requests and
-allows editing status/outcome on their actual notes. Tenochatl stays resolved.
+A place can have no hex. Several places can share one. Browse the same sites
+through **Places** or **By hex**. A public area belongs to the report and
+can span multiple coordinates. Preserve the existing website paths, including
+`settlements/`. Directory listings follow public subjects, not private folders.
+The Primer, house rules, map drawing and player ledger keep their own workflows.
+Session logs and preparation notes remain private.
+
+Choose a type, enter the name and press Enter. The **Campaign Entries**
+plugin opens a private draft in a separate tab. It copies the template,
+chooses a folder, and sets the initial public title and web path. An optional
+four-digit GM hex stays private. Use **Show all properties** to review the
+title, path, map and links before sharing. For an existing subject edit its
+own section in place. The Hub's **Writing guide** includes a manual fallback
+for devices without the plugin.
 
 ## Write and publish
 
@@ -31,10 +44,12 @@ allows editing status/outcome on their actual notes. Tenochatl stays resolved.
 4. Publish separately through Campaign Tools or an explicit Codex publishing
    request. Saving never sends the site live.
 
-The existing `publish` checkbox is for the remaining public-only Campaign Site
-notes. Migrated mixed notes use **site_publish**. Only the public section and
-approved public Properties can be exported; the full note and its other
-Properties stay private.
+For the initial release of the directory changes use the [scoped release
+instructions](publishing.md#first-release-of-the-shared-directories).
+Review **Campaign Directory → Player Site** for the selected campaign notes
+before releasing. **Drafts** lists prepared entries still held back. The old
+`publish` property applies only to the five approved navigation files.
+Campaign records use **site_publish**.
 
 ## Properties on a migrated note
 
@@ -42,8 +57,10 @@ Properties stay private.
 | --- | --- |
 | `site_publish` | Checkbox selecting the public section for publication. |
 | `site_path` | Stable website identity, such as `people/example`; preserve it when renaming a note. |
-| `site_title`, `site_kind` | Public title and person/settlement/knowledge page type. |
+| `site_title`, `site_kind` | Public title and kind. Choose person, settlement, place, knowledge, faction, item or world. |
 | `site_summary` | Public preview sentence for knowledge/map entries. |
+| `site_session` | Optional real session date (YYYY-MM-DD) for sorting discoveries. Only the relative rank is shared. Undated discoveries follow dated ones. |
+| `site_due` | Optional player-known request deadline (Turn/day, e.g. 5/24). The homepage puts active requests with deadlines first, earliest first. Calendar publication remains separate. |
 | `site_map`, `site_location`, `site_hexes` | Optional public map association and the area players know. Never assume the GM `hex` field is public. |
 | `status`, `resolution`, `people`, `places` | Shared knowledge/request state, public outcome and public associations. |
 
@@ -60,20 +77,13 @@ are copied with generated public names; private/hidden paths and symlinks are
 rejected. Raw HTML and reference-style Markdown definitions are not supported
 in public sections; use Markdown and wiki links. Hidden comments are removed.
 
-## New notes and remaining migration
+## Directory behavior
 
-Canonical person, settlement and request templates are installed in the normal
-campaign Templates folder. They start with publication off and a blank website
-identity. When selecting a new note, fill the public title/type/summary, choose
-a unique stable website path and write the public section. The configured roots
-currently cover campaign NPCs, Hexes and Requests. A new source folder needs a
-deliberate source-selection update; source configuration changes require a
-preview restart. Do not silently move an unmigrated Campaign Site note into a
-normal folder before registering its replacement identity.
-
-For the remaining 22 pages, follow [the migration plan](vault-publication-migration.md).
-The four utility/index pages can retain their public-only source. The other 18
-campaign entries still need their canonical authoring migration.
+Home lists populated subjects. People uses the public summary or opening
+description. Places uses the approved summary and only shows coordinates
+for confirmed positions. Party Knowledge groups entries by category and
+status. Use the private Requests table to manage each outcome in one place.
+Restart a running preview after changing configured source roots.
 
 ## Asking Codex to polish loose notes
 
@@ -85,13 +95,10 @@ other GM material remain private inputs rather than new website pages.
 
 ## Recovery
 
-The ignored `outputs/vault-migration/pilot-ledger.json` records the affected
-paths, source hashes, previous config and backup location. It includes a
-private source map for all 25 pages. To roll back, compare current files with
-the recorded post-migration hashes first; preserve any newer edits. Restore
-the backed-up three public sources and two prior GM notes, previous source
-configuration and corresponding snapshot. Remove only the newly created pilot
-request/dashboard/templates if still unchanged and no longer wanted. Restart
-the preview and verify import. Restoring config alone is insufficient because
-the old authoring notes are now pointers. Ask Codex to perform the reconciliation
-instead of copying old files over newer work blindly.
+The local `outputs/vault-migration/design-20261224/` folder contains the
+ledger, before and after exports and backup of the changed sources and settings.
+Use the later hashes in `navigation.json` for the Hub and writing guide.
+Compare file hashes to the ledger before any restore. Preserve any newer edits,
+restore matching notes and configuration together and verify a fresh import
+before retiring any new files. The earlier three-note pilot has its own
+historical ledger. Never include either recovery folder in a release.

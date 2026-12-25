@@ -1,23 +1,22 @@
 .page {
-  --paper: #eee7d5;
-  --paper-deep: #ded2b7;
-  --ink: #24211c;
-  --muted: #6d6558;
-  --rule: #bcae90;
-  --red: #963c2b;
+  --paper:#fffefa;
+  --paper-deep:#f0eee6;
+  --ink:#151514;
+  --muted:#51514f;
+  --rule:#bcbcb7;
+  --red:#193355;
+  --green:#193355;
+  font-family:var(--book);
   min-height: calc(100svh - var(--site-header-height));
   width: 100%;
   margin: 0;
-  background:
-    radial-gradient(circle at 86% 5%, rgb(78 50 111 / 10%), transparent 30rem),
-    linear-gradient(rgb(36 33 28 / 3%) 1px, transparent 1px) 0 0 / 100% 34px,
-    var(--paper);
+  background:var(--paper);
   color: var(--ink);
 }
 
 .layout {
   display: grid;
-  width: min(1320px, calc(100% - var(--page-gutter) * 2));
+  width: min(1100px, calc(100% - var(--page-gutter) * 2));
   margin: 0 auto;
   padding-bottom: 64px;
   grid-template-columns: 220px minmax(0, 1fr);
@@ -34,9 +33,9 @@
 .primer h2 {
   position: relative;
   margin: 0 0 24px;
-  padding: 64px 40px 18px 0;
-  border-bottom: 4px double var(--ink);
-  font: 400 clamp(38px, 5vw, 64px)/1.08 Georgia, "Times New Roman", serif;
+  padding: 38px 40px 8px 0;
+  border-bottom: 1px solid var(--ink);
+  font:700 clamp(23px,3vw,32px)/1.12 var(--book);text-transform:uppercase;
   letter-spacing: -.035em;
   scroll-margin-top: calc(var(--site-header-height) + 24px);
 }
@@ -46,7 +45,7 @@
 .primer > p {
   max-width: 72ch;
   margin: 0 0 24px;
-  font: clamp(17px, 1.7vw, 20px)/1.72 Georgia, "Times New Roman", serif;
+  font: 18px/1.43 var(--book);
 }
 
 .primer figure {

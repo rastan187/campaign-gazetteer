@@ -1,14 +1,13 @@
 ---
-title: A lion man in the southern badlands
 publish: true
+title: A lion man in the southern badlands
 kind: knowledge
-category: rumor
 summary: A scavenger says a mighty lion man saved him from malformed beasts in
   the southern badlands ravines.
+category: rumor
 status: active
 ---
 > **Status: Active**
-
 
 ## Rumor
 

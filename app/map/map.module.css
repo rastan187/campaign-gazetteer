@@ -14,6 +14,19 @@
   color: var(--map-ink);
   font-family: Arial, Helvetica, sans-serif;
 }
+.pin {
+  position:absolute;z-index:23;transform:translate(-50%,-50%);border-radius:50%;cursor:pointer;
+  background:#fdf9e9;color:#132b44;border:2px solid #17263a;box-shadow:0 0 0 1px #fff8,0 2px 4px #12121288;
+  width:30px;height:30px;font:bold 16px/1 Arial,sans-serif;padding:0;
+}
+.reportOutline{stroke:#ffe598;stroke-width:2;stroke-dasharray:5 4;fill:none}
+.areaLabel{position:absolute;transform:translate(-50%,-50%);z-index:24;cursor:pointer;width:max-content;max-width:148px;text-wrap:balance;color:#fff9de;background:none;border:0;padding:3px;font:700 14px/1.14 "Century Gothic",sans-serif;-webkit-text-stroke:3.5px #211b0f;paint-order:stroke fill;text-shadow:0 1px 3px #181307}
+.areaLabel:hover,.areaLabel:focus-visible{color:#ffdf84;text-decoration:underline}
+@media(max-width:640px){.areaLabel{font-size:12px;max-width:108px;padding:2px}}
+.pin:hover,.pin:focus-visible{background:#ffe09a;z-index:25}
+.pin span{position:absolute;top:30px;left:50%;transform:translateX(-50%);max-width:158px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#12150ee6;padding:4px 6px;color:#fff9e8;font:bold 12px/1 Arial,sans-serif}
+.mapTools button[aria-pressed]{font-size:13px;padding:0 8px}
+@media(max-width:760px){.mapPage .headerActions{gap:4px;flex-wrap:wrap;justify-content:flex-end}.mapPage .headerActions a{font-size:10px;padding:5px 7px}.mapPage .mapHeader h1{font-size:22px}}
 
 .mapHeader {
   flex-shrink: 0;

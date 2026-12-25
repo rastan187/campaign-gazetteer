@@ -10,7 +10,7 @@ const config = await loadQuartzConfig()
 const articlePage = config.plugins.pageTypes?.find((page) => page.name === "ContentPage")
 if (articlePage) config.plugins.pageTypes!.push({
   ...articlePage, name: "CampaignCollection", priority: 100, layout: "campaign-collection",
-  match: ({ fileData }: any) => fileData.frontmatter?.collection === "knowledge",
+  match: ({ fileData }: any) => ["knowledge", "directory", "reference"].includes(fileData.frontmatter?.collection),
 })
 
 // Quartz normally treats root-relative Markdown links as wiki links. Restore
@@ -27,6 +27,11 @@ config.plugins.transformers.push({
   },
   htmlPlugins() {
     return [() => (tree: Root, file: any) => {
+      const collection = file.data.frontmatter?.collection
+      if (collection === "directory" || collection === "reference") {
+        const list = tree.children.find((child): child is Element => child.type === "element" && child.tagName === "ul")
+        if (list) list.properties.className = [collection === "reference" ? "subject-index" : "subject-entries"]
+      }
       if (file.data.frontmatter?.collection === "knowledge") {
         // Preserve ordinary Markdown authoring while making the published index
         // a compact, keyboard-accessible list. The full text stays in the HTML.
@@ -70,11 +75,16 @@ config.plugins.transformers.push({
         ] }
       }
       const sections = tree.children.filter((node): node is Element => node.type === "element" && (node.tagName === "h2" || (node.tagName === "details" && (node.properties.className as string[] | undefined)?.includes("request-history"))) && typeof node.properties.id === "string")
-      if (sections.length > 1) tree.children.unshift({ type: "element", tagName: "nav", properties: { className: ["article-jumps"], ariaLabel: "On this page" }, children: sections.map((heading) => ({
+        if (sections.length > 1) tree.children.unshift({ type: "element", tagName: "nav", properties: { className: ["article-jumps"], ariaLabel: "On this page" }, children: sections.map((heading) => ({
         type: "element", tagName: "a", properties: { href: `#${heading.properties.id}` },
         children: heading.tagName === "details" ? [{ type: "text", value: textOf(heading.children[0]) }] : heading.children.filter((node) => node.type !== "element" || node.tagName !== "a"),
-      })) })
-      visit(tree, "element", (node) => {
+        })) })
+        tree.children.unshift({ type:"element", tagName:"nav", properties:{className:["campaign-links"],ariaLabel:"Campaign"}, children:
+          [["Home",""],["Party Knowledge","journal/"],["Map","map/"],["Calendar","calendar/"],["The Five Realms","realms/"],["Encyclopedia","wiki/"]].map(([label,route])=>({
+            type:"element" as const,tagName:"a",properties:{href:"/campaign-gazetteer/"+route},children:[{type:"text" as const,value:label}]
+          }))
+        })
+        visit(tree, "element", (node) => {
         if (file.data.frontmatter?.kind === "settlement" && node.tagName === "table") {
           node.properties.className = ["settlement-directory"]
           const head = node.children.find((child): child is Element => child.type === "element" && child.tagName === "thead")
